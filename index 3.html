@@ -1,0 +1,5410 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F5F5F7">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob:; worker-src blob:; connect-src https://api.fxtwitter.com https://pbs.twimg.com https://video.twimg.com https://abs.twimg.com https://cdn.jsdelivr.net blob:; media-src blob: https://video.twimg.com; img-src data: blob: https://pbs.twimg.com https://abs.twimg.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Xダウンロード君</title>
+<link rel="icon" id="favicon" type="image/svg+xml" href="data:,">
+<style>
+:root {
+  --s0:0px;
+  --s1:4px;
+  --s2:8px;
+  --s3:12px;
+  --s4:16px;
+  --s5:20px;
+  --s6:24px;
+  --s8:32px;
+  --s10:40px;
+  --s12:48px;
+  --s16:64px;
+  --s20:80px;
+  --s24:96px;
+  --bg:#f5f5f7;
+  --card:#fff;
+  --secondary:#f5f5f7;
+  --accent:#007aff;
+  --primary:#06c;
+  --on:#fff;
+  --ink:#1d1d1f;
+  --sub:#626268;
+  --line:#d1d1d6;
+  --success:#248a3d;
+  --warn:#a65300;
+  --error:#d70015;
+  --link:#005fc5;
+  --ok:#187235;
+  --active:#e1efff;
+  --field:#fff;
+  --edge:#85858e;
+  --hair:#e5e6eb;
+  --shine:#fffc;
+  --glass:rgba(255,255,255,.8);
+  --bar:rgba(245,245,247,.85);
+  --rail:rgba(252,252,254,.85);
+  --hint:#e2f1ff;
+  --soft:#f0f6ff;
+  --focus:#0067d1;
+  --xbg:#fff;
+  --xfg:#0f1419;
+  --xsub:#536471;
+  --xline:#eff3f4;
+  --xblue:#1d9bf0;
+  --xlink:#006ca9;
+  --shadow:0 2px 5px #17294805,0 8px 24px #17396904;
+  --lift:0 8px 32px #152b4b1c,0 2px 6px #1729480b;
+  --deep:0 24px 80px #0003;
+  --blur:blur(24px) saturate(1.45);
+  --sm:8px;
+  --input:12px;
+  --btn:16px;
+  --cardR:20px;
+  --dialog:24px;
+  --tab:32px;
+  --pill:9999px;
+  --big:2.125rem;
+  --title:1.75rem;
+  --section:1.375rem;
+  --heading:1.25rem;
+  --text:1.0625rem;
+  --aux:.9375rem;
+  --cap:.8125rem;
+  --press:100ms;
+  --hover:150ms;
+  --switch:200ms;
+  --expand:250ms;
+  --sheet:300ms;
+  --ease:cubic-bezier(.2,.75,.24,1);
+  --hit:44px;
+  --button:48px;
+  --main:52px;
+  --side:240px;
+  --gutter:var(--s10);
+  --pad:var(--s6);
+  --gap:var(--s6);
+  --top:72px;
+  --bottom:var(--s8);
+  --limit:960px;
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;
+  color-scheme:light;
+}
+html[data-dark] {
+  --bg:#000;
+  --card:#1c1c1e;
+  --secondary:#2c2c2e;
+  --accent:#0a84ff;
+  --ink:#f5f5f7;
+  --sub:#aeaeb2;
+  --line:#38383a;
+  --success:#30d158;
+  --warn:#ff9f0a;
+  --error:#ff6961;
+  --link:#79baff;
+  --ok:#4ad86b;
+  --active:#13365d;
+  --field:#242428;
+  --edge:#8f8f99;
+  --hair:#39393d;
+  --shine:#ffffff14;
+  --glass:#212126e8;
+  --bar:#030306ce;
+  --rail:#16161be0;
+  --hint:#122c52;
+  --soft:#1e3047;
+  --focus:#88c5ff;
+  --xbg:#000;
+  --xfg:#e7e9ea;
+  --xsub:#93999f;
+  --xline:#2f3336;
+  --xlink:#55bafa;
+  --shadow:0 3px 12px #0002;
+  --lift:0 8px 24px #0005;
+  color-scheme:dark;
+}
+@media(prefers-reduced-transparency:reduce) {
+  :root {
+    --blur:none
+  }
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+  :root {
+    --blur:none
+  }
+}
+html[data-solid] {
+  --blur:none
+}
+* {
+  box-sizing:border-box;
+  min-width:0;
+}
+body,h1,h2,h3,h4,p,figure,fieldset,ul,ol {
+  margin:var(--s0);
+  padding:var(--s0);
+}
+html {
+  scroll-padding-block:calc(var(--top) + var(--s4)) var(--bottom);
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
+}
+body {
+  font:400 var(--text)/1.58 var(--font);
+  background:var(--bg);
+  color:var(--ink);
+  overflow-wrap:anywhere;
+  -webkit-font-smoothing:antialiased;
+}
+[hidden] {
+  display:none!important
+}
+a,button,input,select,textarea,summary {
+  font:inherit;
+  color:inherit;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+}
+a {
+  color:var(--link);
+  text-underline-offset:.18em;
+}
+a,button,summary,input[type=checkbox],select {
+  cursor:pointer
+}
+button,input,select,summary,textarea {
+  margin:var(--s0);
+  border:none;
+  background:transparent;
+  padding:var(--s0);
+}
+button,summary,.button {
+  font-weight:600;
+  line-height:1.4;
+  transition:background-color var(--hover),opacity var(--hover),transform var(--press) var(--ease),color var(--hover);
+  text-decoration:none;
+}
+button:active:not(:disabled),.button:active {
+  transform:scale(.976)
+}
+:disabled,[aria-disabled=true] {
+  opacity:.5;
+  cursor:not-allowed;
+}
+:focus-visible {
+  outline:3px solid var(--focus);
+  outline-offset:3px;
+}
+h1,h2,h3,h4 {
+  line-height:1.38;
+  font-weight:600;
+  letter-spacing:-.02em;
+}
+h1 {
+  font-size:var(--title);
+  font-weight:700;
+}
+h2 {
+  font-size:var(--section)
+}
+h3 {
+  font-size:var(--heading)
+}
+h4 {
+  font-size:var(--text)
+}
+small,.caption {
+  font-size:var(--cap);
+  line-height:1.55;
+}
+.muted,small {
+  color:var(--sub)
+}
+.aux {
+  font-size:var(--aux)
+}
+.bold,strong {
+  font-weight:600
+}
+.blue {
+  color:var(--link)
+}
+.ok {
+  color:var(--ok)
+}
+.bad {
+  color:var(--error)
+}
+.warn {
+  color:var(--warn)
+}
+.icon {
+  display:inline-block;
+  flex:none;
+  vertical-align:middle;
+  stroke:currentColor;
+  stroke-width:1.8;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  fill:none;
+  width:24px;
+  height:24px;
+}
+.i16 {
+  width:16px;
+  height:16px;
+}
+.i20 {
+  width:20px;
+  height:20px;
+}
+.i28 {
+  width:28px;
+  height:28px;
+}
+.i32 {
+  width:32px;
+  height:32px;
+}
+.stack,.page:not([hidden]) {
+  display:flex;
+  flex-direction:column;
+  gap:var(--gap);
+}
+.row,.between,.wrap,.middle,.btn,.button,.round,.chip,.brand,.nav,.act,summary {
+  display:flex;
+  align-items:center;
+  gap:var(--s2);
+}
+.wrap,.between {
+  flex-wrap:wrap
+}
+.between {
+  justify-content:space-between
+}
+.middle,.btn,.button,.round,.chip,.act {
+  justify-content:center
+}
+.grow {
+  flex:1 1 0
+}
+.full {
+  width:100%
+}
+.center {
+  text-align:center
+}
+.start {
+  align-items:flex-start
+}
+.g1 {
+  gap:var(--s1)
+}
+.g2 {
+  gap:var(--s2)
+}
+.g3 {
+  gap:var(--s3)
+}
+.g4 {
+  gap:var(--s4)
+}
+.g5 {
+  gap:var(--s5)
+}
+.g6 {
+  gap:var(--s6)
+}
+.grid {
+  display:grid;
+  gap:var(--s4);
+  grid-template-columns:repeat(auto-fit,minmax(min(216px,100%),1fr));
+}
+.clip {
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.pre {
+  white-space:pre-wrap
+}
+.sr {
+  position:absolute;
+  width:1px;
+  height:1px;
+  overflow:hidden;
+  clip-path:inset(50%);
+  white-space:nowrap;
+}
+.btn,.button {
+  border-radius:var(--btn);
+  min-height:var(--button);
+  min-width:var(--hit);
+  padding:var(--s3) var(--s4);
+  background:var(--secondary);
+  color:var(--ink);
+  text-align:center;
+}
+.btn.primary,.button.primary {
+  min-height:var(--main);
+  background:var(--primary);
+  color:var(--on);
+  box-shadow:0 2px 5px #0066cc1a;
+}
+.btn.tint,.button.tint {
+  background:var(--active);
+  color:var(--link);
+}
+.btn.danger {
+  background:#c42534;
+  color:white;
+}
+.btn.small,.button.small {
+  font-size:var(--aux);
+  border-radius:var(--input);
+  padding:var(--s2) var(--s3);
+}
+.round,.act {
+  padding:var(--s2);
+  min-width:var(--hit);
+  min-height:var(--hit);
+  border-radius:var(--pill);
+  color:var(--ink);
+  flex-shrink:0;
+}
+.act {
+  color:var(--link);
+  font-size:var(--aux);
+  font-weight:500;
+  gap:var(--s1);
+}
+.act.bad {
+  color:var(--error)
+}
+.chip {
+  font-size:var(--cap);
+  padding:var(--s1) var(--s2);
+  background:var(--secondary);
+  border-radius:var(--sm);
+  color:var(--sub);
+  width:fit-content;
+}
+@media(hover:hover) {
+  .btn:hover:not(:disabled),.button:hover {
+    filter:brightness(.95)
+  }
+  .round:hover,.act:hover,.nav:hover {
+    background:var(--active);
+    color:var(--link);
+  }
+  summary:hover {
+    color:var(--link)
+  }
+  a:hover {
+    text-decoration-thickness:2px
+  }
+}
+.glass {
+  background:var(--glass);
+  -webkit-backdrop-filter:var(--blur);
+  backdrop-filter:var(--blur);
+  border:1px solid var(--hair);
+  box-shadow:inset 0 1px var(--shine),var(--lift);
+}
+aside {
+  position:fixed;
+  inset:0 auto 0 0;
+  width:var(--side);
+  z-index:8;
+  display:flex;
+  flex-direction:column;
+  gap:var(--s8);
+  padding:calc(var(--s6) + env(safe-area-inset-top)) var(--s4) calc(var(--s6) + env(safe-area-inset-bottom));
+  overflow:auto;
+}
+aside.glass {
+  background:var(--rail);
+  border-width:0 1px 0 0;
+  box-shadow:inset -1px 0 var(--shine);
+}
+.brand {
+  font-weight:700;
+  letter-spacing:-.035em;
+  color:var(--ink);
+  text-decoration:none;
+  padding-inline:var(--s2);
+  min-height:var(--hit);
+  font-size:var(--text);
+}
+.logo {
+  width:40px;
+  height:40px;
+  flex:none;
+  filter:drop-shadow(0 2px 3px #0066cc29);
+}
+nav {
+  display:flex;
+  flex-direction:column;
+  gap:var(--s2);
+}
+.nav {
+  min-height:52px;
+  gap:var(--s4);
+  padding:var(--s3) var(--s4);
+  color:var(--ink);
+  border-radius:var(--input);
+  text-decoration:none;
+  font-weight:500;
+  transition:background-color var(--hover);
+}
+.nav .icon {
+  color:var(--sub)
+}
+.nav[aria-current=page] {
+  background:var(--active);
+  color:var(--link);
+  font-weight:600;
+}
+.nav[aria-current=page] .icon {
+  color:var(--link)
+}
+.nav[aria-current=page] .house {
+  fill:currentColor
+}
+.asideEnd {
+  margin-top:auto;
+  border-top:1px solid var(--hair);
+  padding:var(--s4) var(--s2) var(--s0);
+}
+.status {
+  font-size:var(--aux);
+  min-height:var(--hit);
+  font-weight:500;
+  display:flex;
+  align-items:center;
+  gap:var(--s2);
+  color:var(--sub);
+  flex-wrap:wrap;
+}
+.dot {
+  background:var(--edge);
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  display:inline-block;
+  flex:none;
+}
+.ok .dot {
+  background:var(--success)
+}
+.bad .dot {
+  background:var(--error)
+}
+.warn .dot {
+  background:var(--warn)
+}
+.blue .dot {
+  background:var(--accent)
+}
+.shell {
+  margin-inline-start:var(--side);
+  padding-left:max(var(--gutter),env(safe-area-inset-left));
+  padding-right:max(var(--gutter),env(safe-area-inset-right));
+}
+header.glass {
+  position:sticky;
+  top:0;
+  z-index:6;
+  background:var(--bar);
+  border:0;
+  box-shadow:none;
+  min-height:calc(var(--top) + env(safe-area-inset-top));
+  padding-top:env(safe-area-inset-top);
+  margin-inline:calc(-1 * var(--gutter));
+  padding-inline:var(--gutter);
+}
+.topTitle {
+  border-left:1px solid var(--line);
+  padding-left:var(--s4);
+  font-weight:600;
+  line-height:1.2;
+}
+#mobileName,#tabs,#privateBadge {
+  display:none
+}
+html[data-private] #privateBadge {
+  display:flex;
+  background:var(--active);
+  color:var(--link);
+}
+main,footer {
+  max-width:var(--limit);
+  margin-inline:auto;
+}
+main {
+  padding-top:var(--s4)
+}
+footer {
+  color:var(--sub);
+  text-align:center;
+  padding:var(--s8) var(--s0) calc(var(--bottom) + env(safe-area-inset-bottom));
+  font-size:var(--cap);
+}
+.page {
+  animation:enter var(--switch) var(--ease)
+}
+.pop {
+  animation:enter var(--expand) var(--ease)
+}
+@keyframes enter {
+  from {
+    opacity:0;
+    transform:translateY(6px);
+  }
+  to {
+    opacity:1;
+    transform:none;
+  }
+}
+.card,details.panel {
+  position:relative;
+  background:var(--card);
+  border:1px solid var(--hair);
+  box-shadow:var(--shadow);
+  border-radius:var(--cardR);
+  padding:var(--pad);
+}
+.hero {
+  padding:var(--s8) var(--s10) var(--s6);
+  isolation:isolate;
+  background:radial-gradient(ellipse at 87% 0,var(--hint),transparent 46%),var(--card);
+}
+.heroText {
+  position:relative;
+  z-index:1;
+  padding-block:var(--s3);
+  max-width:65%;
+}
+.hero h1 {
+  font-size:var(--big);
+  letter-spacing:-.035em;
+  font-weight:700;
+  line-height:1.3;
+}
+.heroText p {
+  margin-top:var(--s2);
+  color:var(--sub);
+}
+.heroArt {
+  pointer-events:none;
+  position:absolute;
+  right:var(--s6);
+  top:var(--s0);
+  height:156px;
+  max-width:37%;
+  width:300px;
+  z-index:-1;
+}
+#urlForm {
+  margin-top:var(--s6)
+}
+.urlBox {
+  background:var(--field);
+  border-radius:var(--input);
+  border:1px solid var(--edge);
+  padding:var(--s1) var(--s2) var(--s1) var(--s4);
+  display:flex;
+  align-items:center;
+  gap:var(--s2);
+  color:var(--sub);
+  min-height:60px;
+  box-shadow:0 1px 3px #00103508 inset;
+}
+.urlBox:focus-within,.drag {
+  outline:3px solid var(--focus);
+  outline-offset:2px;
+}
+.urlBox.error {
+  border-color:var(--error)
+}
+#url {
+  flex:1;
+  width:1px;
+  min-height:var(--main);
+  color:var(--ink);
+  outline:0;
+  line-height:1.4;
+}
+input::placeholder {
+  color:var(--sub);
+  opacity:1;
+}
+#paste {
+  color:var(--link);
+  background:var(--soft);
+  padding:var(--s2) var(--s3);
+  min-height:var(--hit);
+  border-radius:var(--sm);
+  font-size:var(--aux);
+  flex-shrink:0;
+}
+#submit {
+  min-height:56px;
+  gap:var(--s3);
+  border-radius:var(--btn);
+  background:linear-gradient(180deg,#0671df,var(--primary));
+  box-shadow:0 3px 8px #0066cc21,inset 0 1px #ffffff20;
+}
+.note {
+  color:var(--sub);
+  font-size:var(--cap);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:var(--s2);
+}
+#recentHeading {
+  margin-bottom:var(--s2)
+}
+.sectionIcon {
+  color:var(--link)
+}
+.empty {
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap:var(--s1);
+  text-align:center;
+  min-height:184px;
+}
+.emptyArt {
+  width:104px;
+  height:76px;
+  margin-bottom:var(--s2);
+}
+details.panel {
+  padding:var(--s0)
+}
+summary {
+  list-style:none;
+  justify-content:space-between;
+  min-height:var(--button);
+}
+summary::-webkit-details-marker {
+  display:none
+}
+details.panel>summary {
+  padding:var(--s4) var(--pad);
+  min-height:72px;
+  border-radius:var(--cardR);
+}
+summary>.icon:last-child {
+  transition:transform var(--switch);
+  color:var(--sub);
+}
+details[open]>summary>.icon:last-child {
+  transform:rotate(-180deg)
+}
+.explain {
+  border-top:1px solid var(--hair);
+  padding:var(--pad);
+  font-size:var(--aux);
+}
+ol,ul {
+  padding-left:var(--s6)
+}
+li+li {
+  margin-top:var(--s2)
+}
+input:not([type=checkbox],[type=range],#url),textarea,select {
+  display:block;
+  background:var(--field);
+  border:1px solid var(--edge);
+  border-radius:var(--input);
+  padding:var(--s3);
+  min-height:var(--main);
+  width:100%;
+  line-height:1.4;
+  font-size:var(--text);
+  font-weight:400;
+}
+input[type=checkbox],input[type=range],progress {
+  accent-color:var(--primary);
+  min-height:var(--hit);
+  min-width:var(--hit);
+}
+input[type=range] {
+  width:100%
+}
+input[type=checkbox] {
+  appearance:none;
+  -webkit-appearance:none;
+  width:52px;
+  flex:none;
+  position:relative;
+}
+input[type=checkbox]:before,input[type=checkbox]:after {
+  content:'';
+  display:block;
+  position:absolute;
+  border-radius:var(--pill);
+  transition:all var(--switch) var(--ease);
+}
+input[type=checkbox]:before {
+  inset:7px 0;
+  background:var(--edge);
+}
+input[type=checkbox]:after {
+  width:24px;
+  height:24px;
+  left:3px;
+  top:10px;
+  background:white;
+  box-shadow:0 1px 5px #0003;
+}
+input:checked[type=checkbox]:before {
+  background:var(--primary)
+}
+input:checked[type=checkbox]:after {
+  transform:translateX(22px)
+}
+.field {
+  display:flex;
+  flex-direction:column;
+  gap:var(--s2);
+  font-size:var(--aux);
+  font-weight:500;
+}
+.setting {
+  display:flex;
+  gap:var(--s3);
+  align-items:center;
+  justify-content:space-between;
+  min-height:60px;
+  padding-block:var(--s2);
+  flex-wrap:wrap;
+}
+.setting+.setting {
+  border-top:1px solid var(--hair)
+}
+.setting>span {
+  flex:1 1 9em
+}
+.setting select {
+  width:auto;
+  max-width:100%;
+}
+.setting.block {
+  flex-direction:column;
+  align-items:stretch;
+}
+.setting.block>span {
+  flex:auto
+}
+.group {
+  padding-block:var(--s2)
+}
+.segments {
+  padding:var(--s1);
+  background:var(--secondary);
+  display:flex;
+  border-radius:var(--input);
+  gap:var(--s1);
+}
+.segments button {
+  flex:1;
+  min-height:var(--hit);
+  border-radius:var(--sm);
+  font-size:var(--aux);
+  padding:var(--s1);
+}
+.segments [aria-pressed=true] {
+  background:var(--card);
+  box-shadow:0 2px 6px #0002;
+  color:var(--link);
+}
+.notice {
+  padding:var(--s4);
+  border-radius:var(--input);
+  background:var(--secondary);
+  font-size:var(--aux);
+}
+.notice.bad {
+  border-inline-start:4px solid var(--error)
+}
+#toast {
+  position:fixed;
+  bottom:calc(var(--bottom) + env(safe-area-inset-bottom));
+  left:50%;
+  transform:translateX(-50%);
+  width:max-content;
+  max-width:calc(100% - var(--s8));
+  padding:var(--s3) var(--s5);
+  border-radius:var(--btn);
+  font-size:var(--aux);
+  font-weight:600;
+  z-index:20;
+  pointer-events:none;
+}
+#toast:empty {
+  display:none
+}
+dialog.glass {
+  background:var(--glass);
+  color:var(--ink);
+  padding:var(--s0);
+  border-radius:var(--dialog);
+  width:min(calc(100% - var(--s8)),580px);
+  max-width:none;
+  max-height:85vh;
+  max-height:85dvh;
+  box-shadow:var(--deep);
+  overscroll-behavior:contain;
+}
+dialog[open] {
+  animation:enter var(--sheet) var(--ease)
+}
+dialog::backdrop {
+  background:#07132566;
+  backdrop-filter:blur(5px);
+}
+.modalHead {
+  position:sticky;
+  top:0;
+  background:var(--card);
+  padding:var(--s3) var(--pad);
+  z-index:2;
+  border-bottom:1px solid var(--hair);
+}
+.modalBody {
+  padding:var(--pad)
+}
+body:has(dialog[open]) {
+  overflow:hidden
+}
+dialog.viewer {
+  width:100%;
+  height:100%;
+  max-height:100dvh;
+  max-width:100%;
+  border:none;
+  background:#000f;
+  border-radius:0;
+  color:white;
+}
+.viewer .modalHead,.viewer .round {
+  background:#000;
+  color:#fff;
+}
+.viewer img {
+  width:100%;
+  height:calc(100dvh - 96px);
+  object-fit:contain;
+}
+.viewer .modalBody {
+  padding:var(--s0)
+}
+#job:not(:empty) {
+  margin-bottom:var(--gap)
+}
+.meter {
+  appearance:none;
+  height:8px;
+  min-height:0;
+  width:100%;
+  border:0;
+  border-radius:var(--pill);
+  overflow:hidden;
+  background:var(--line);
+}
+.meter::-webkit-progress-bar {
+  background:var(--line)
+}
+.meter::-webkit-progress-value {
+  background:var(--accent)
+}
+.meter::-moz-progress-bar {
+  background:var(--accent)
+}
+.meter:indeterminate,.shimmer {
+  background:linear-gradient(100deg,var(--secondary) 20%,var(--line) 50%,var(--secondary) 80%);
+  background-size:240% 100%;
+  animation:shine 1.3s linear infinite;
+  border-radius:var(--sm);
+}
+.meter:indeterminate::-webkit-progress-bar {
+  background:transparent
+}
+@keyframes shine {
+  from {
+    background-position:150% 0
+  }
+  to {
+    background-position:-50% 0
+  }
+}
+.shimmer {
+  height:20px
+}
+.shimmer.cover {
+  height:220px
+}
+.shimmer.short {
+  width:52%
+}
+.post {
+  --ink:var(--xfg);
+  --sub:var(--xsub);
+  --link:var(--xlink);
+  background:var(--xbg);
+  color:var(--xfg);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",var(--font);
+  line-height:1.45;
+}
+.avatar {
+  width:48px;
+  height:48px;
+  object-fit:cover;
+  border-radius:50%;
+  flex:none;
+}
+.verify {
+  color:var(--xblue);
+  flex:none;
+  width:20px;
+  height:20px;
+}
+.posttext {
+  white-space:pre-wrap;
+  user-select:text;
+  overflow-wrap:anywhere;
+}
+.posttext a {
+  color:var(--xlink)
+}
+.quote {
+  padding:var(--s4);
+  border:1px solid var(--line);
+  border-radius:var(--btn);
+  font-size:var(--aux);
+}
+.quote .avatar {
+  width:32px;
+  height:32px;
+}
+.mediaGrid {
+  display:grid;
+  gap:var(--s1);
+  border-radius:var(--btn);
+  overflow:hidden;
+  background:var(--xline);
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  aspect-ratio:1.78;
+}
+.mediaGrid.one {
+  display:block;
+  aspect-ratio:auto;
+}
+.tile {
+  position:relative;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  width:100%;
+  height:100%;
+  min-height:var(--hit);
+  background:#101218;
+  color:white;
+}
+.tile img {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.one .tile img {
+  position:static;
+  max-height:65vh;
+  height:auto;
+  object-fit:contain;
+}
+.tile:focus-visible {
+  outline-offset:-4px
+}
+.three .tile:first-child {
+  grid-row:span 2
+}
+.tile .play {
+  background:#0009;
+  border:2px solid white;
+  border-radius:50%;
+  width:56px;
+  height:56px;
+  position:absolute;
+}
+.tag {
+  position:absolute;
+  bottom:var(--s2);
+  left:var(--s2);
+  padding:var(--s1) var(--s2);
+  background:#000b;
+  font-size:var(--cap);
+  border-radius:var(--sm);
+}
+.stats {
+  border-block:1px solid var(--xline);
+  padding:var(--s3) var(--s0);
+  color:var(--xsub);
+  font-size:var(--aux);
+}
+.stat {
+  display:flex;
+  align-items:center;
+  gap:var(--s2);
+}
+.actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:var(--s2);
+}
+.actions>* {
+  flex:1 1 auto
+}
+.thumb {
+  flex:none;
+  width:72px;
+  height:64px;
+  object-fit:cover;
+  border-radius:var(--input);
+  background:var(--secondary);
+  color:var(--sub);
+}
+.entry {
+  padding-block:var(--s4)
+}
+.entry+.entry {
+  border-top:1px solid var(--hair)
+}
+.entry:first-child {
+  padding-top:var(--s0)
+}
+.entry:last-child {
+  padding-bottom:var(--s0)
+}
+.pick {
+  display:flex;
+  gap:var(--s3);
+  align-items:center;
+  padding:var(--s2);
+  text-align:left;
+  border:2px solid var(--hair);
+  border-radius:var(--btn);
+  line-height:1.5;
+}
+.pick[aria-pressed=true] {
+  background:var(--soft);
+  border-color:var(--link);
+}
+.pick .thumb {
+  width:60px;
+  height:60px;
+}
+.pick [data-mark] {
+  margin-left:auto;
+  color:var(--link);
+}
+.player {
+  width:100%;
+  max-height:60vh;
+  display:block;
+  background:#000;
+  object-fit:contain;
+  border-radius:var(--btn);
+}
+audio.player {
+  background:var(--secondary)
+}
+.player:not(audio) {
+  min-height:120px
+}
+.drop {
+  background:var(--soft);
+  border:2px dashed var(--edge);
+  padding:var(--s12) var(--s4);
+  border-radius:var(--btn);
+  align-items:center;
+  text-align:center;
+}
+.drop .icon {
+  color:var(--link)
+}
+.drop .btn .icon {
+  color:white
+}
+.timeline {
+  height:88px;
+  position:relative;
+  border-radius:var(--sm);
+  overflow:hidden;
+  isolation:isolate;
+  background:var(--secondary);
+  margin-block:var(--s2);
+}
+.timeline canvas {
+  width:100%;
+  height:100%;
+  display:block;
+}
+.selection {
+  position:absolute;
+  top:0;
+  height:100%;
+  border-block:4px solid #ffbc29;
+  box-shadow:0 0 0 100vw #0008;
+  pointer-events:none;
+}
+.head {
+  position:absolute;
+  width:3px;
+  inset-block:0;
+  background:white;
+  box-shadow:0 0 3px #111;
+  pointer-events:none;
+}
+.timeline input[type=range] {
+  position:absolute;
+  top:0;
+  left:0;
+  height:100%;
+  pointer-events:none;
+  appearance:none;
+  -webkit-appearance:none;
+  background:none;
+  border:0;
+  min-height:44px;
+}
+.timeline input::-webkit-slider-thumb {
+  pointer-events:auto;
+  appearance:none;
+  -webkit-appearance:none;
+  width:44px;
+  height:88px;
+  background:linear-gradient(90deg,transparent 28%,#ffbc29 28% 47%,#432e00 47% 53%,#ffbc29 53% 72%,transparent 72%);
+  cursor:ew-resize;
+}
+.timeline input::-moz-range-thumb {
+  pointer-events:auto;
+  width:44px;
+  height:88px;
+  border:0;
+  background:linear-gradient(90deg,transparent 28%,#ffbc29 28% 47%,#432e00 47% 53%,#ffbc29 53% 72%,transparent 72%);
+  cursor:ew-resize;
+}
+.timeline input:focus-visible {
+  outline-offset:-4px;
+  z-index:1;
+}
+.times {
+  font-variant-numeric:tabular-nums
+}
+.times .act {
+  font-size:var(--cap)
+}
+.checkline {
+  display:flex;
+  align-items:center;
+  gap:var(--s3);
+  font-size:var(--aux);
+}
+@media(min-width:1440px) {
+  :root {
+    --gutter:var(--s12)
+  }
+  main {
+    padding-top:var(--s6)
+  }
+}
+@media(min-width:768px) {
+  html[data-mini] {
+    --side:88px
+  }
+  html[data-mini] .miniHide {
+    display:none
+  }
+  html[data-mini] .nav,html[data-mini] .brand,html[data-mini] .status {
+    justify-content:center;
+    padding-inline:var(--s0);
+  }
+  html[data-mini] .status {
+    width:100%
+  }
+}
+@media(min-width:768px) and (max-width:1023px) {
+  :root {
+    --gutter:var(--s8)
+  }
+  html:not([data-mini]) aside {
+    background:var(--card);
+    box-shadow:var(--lift);
+  }
+  html:not([data-mini]) .shell {
+    margin-inline-start:88px
+  }
+  html:not([data-mini]) #collapse {
+    position:relative;
+    left:144px;
+    background:var(--card);
+  }
+  .hero {
+    padding-inline:var(--s6)
+  }
+}
+@media(max-width:767px) {
+  :root {
+    --gutter:var(--s6);
+    --pad:var(--s5);
+    --side:0px;
+    --top:64px;
+    --bottom:var(--s24);
+    --gap:var(--s5);
+  }
+  aside,#collapse,.topTitle {
+    display:none
+  }
+  #mobileName {
+    display:flex;
+    padding:var(--s0);
+    font-size:var(--aux);
+  }
+  .logo {
+    width:32px;
+    height:32px;
+  }
+  header.glass {
+    gap:var(--s1);
+    flex-wrap:nowrap;
+  }
+  .utilities {
+    gap:var(--s0)
+  }
+  #privateBadge span {
+    display:none
+  }
+  #tabs {
+    position:fixed;
+    z-index:10;
+    inset:auto max(var(--s3),env(safe-area-inset-right)) calc(var(--s3) + env(safe-area-inset-bottom)) max(var(--s3),env(safe-area-inset-left));
+    padding:var(--s1);
+    display:flex;
+    flex-direction:row;
+    gap:var(--s0);
+    max-width:520px;
+    margin-inline:auto;
+    border-radius:var(--tab);
+  }
+  .nav {
+    flex:1;
+    flex-direction:column;
+    justify-content:center;
+    gap:var(--s1);
+    font-size:var(--cap);
+    letter-spacing:-.05em;
+    line-height:1.3;
+    border-radius:var(--tab);
+    padding:var(--s2) var(--s0);
+    min-height:60px;
+    text-align:center;
+  }
+  .hero {
+    padding:var(--s6)
+  }
+  .heroText {
+    max-width:69%;
+    padding-block:var(--s1);
+  }
+  .hero h1 {
+    font-size:var(--title)
+  }
+  .heroText p {
+    font-size:var(--aux)
+  }
+  .heroArt {
+    height:116px;
+    right:var(--s2);
+    max-width:34%;
+  }
+  #urlForm {
+    margin-top:var(--s5)
+  }
+  .urlBox {
+    padding-left:var(--s3)
+  }
+  #url {
+    font-size:1rem
+  }
+  .empty {
+    min-height:172px
+  }
+  main {
+    padding-top:var(--s2)
+  }
+  .hidePhone {
+    display:none
+  }
+}
+@media(max-width:479px) {
+  :root {
+    --gutter:var(--s4);
+    --pad:var(--s4);
+    --gap:var(--s4);
+  }
+  h2 {
+    font-size:var(--heading)
+  }
+  .hero {
+    padding:var(--s5) var(--s4)
+  }
+  .heroText {
+    max-width:none;
+    padding-top:var(--s2);
+    padding-bottom:var(--s0);
+  }
+  .hero h1 {
+    font-size:var(--section);
+    max-width:76%;
+  }
+  .heroText p {
+    font-size:var(--cap);
+    margin-top:var(--s3);
+  }
+  .heroArt {
+    top:var(--s1);
+    right:var(--s1);
+    width:30%;
+    height:72px;
+  }
+  #paste {
+    padding:var(--s2)
+  }
+  #paste span {
+    display:none
+  }
+  #paste {
+    min-width:44px
+  }
+  .urlBox {
+    gap:var(--s1);
+    padding-right:var(--s1);
+    padding-left:var(--s2);
+    min-height:var(--main);
+  }
+  #url {
+    min-height:46px
+  }
+  #submit {
+    min-height:var(--main)
+  }
+  .note {
+    align-items:flex-start
+  }
+  .note .icon {
+    margin-top:var(--s1)
+  }
+  .hero .note {
+    font-size:var(--cap)
+  }
+  .post .icon {
+    flex:none
+  }
+  .post .avatar {
+    width:40px;
+    height:40px;
+  }
+  .post .round {
+    padding:var(--s0)
+  }
+  .stats {
+    gap:var(--s3)
+  }
+  .stat {
+    gap:var(--s1);
+    font-size:var(--cap);
+  }
+  .emptyArt {
+    width:88px;
+    height:64px;
+  }
+  .thumb {
+    width:56px;
+    height:56px;
+  }
+  .posttext {
+    font-size:1rem
+  }
+  .btn,.button {
+    padding-inline:var(--s3)
+  }
+  .topTools {
+    gap:var(--s0)
+  }
+  .nav {
+    font-size:.75rem
+  }
+  .entry .act {
+    padding-inline:var(--s1)
+  }
+  .field {
+    font-size:var(--aux)
+  }
+  .card .grid {
+    grid-template-columns:1fr
+  }
+  details.panel>summary {
+    min-height:64px
+  }
+}
+@media(max-width:359px) {
+  .heroArt {
+    width:24%
+  }
+  .hero h1 {
+    font-size:var(--heading)
+  }
+  #mobileName {
+    gap:var(--s1)
+  }
+  #recentHeading h2 {
+    font-size:var(--text)
+  }
+  #recentHeading .act {
+    font-size:var(--cap)
+  }
+  .hero .note .icon {
+    display:none
+  }
+  .topTools .round {
+    padding:var(--s0)
+  }
+  .utilities #helpBtn {
+    display:none
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation:none!important;
+    transition:none!important;
+  }
+}
+[data-motion] *,[data-motion] *::before,[data-motion] *::after {
+  animation:none!important;
+  transition:none!important;
+}
+@media(forced-colors:active) {
+  button,.nav,.btn {
+    border:1px solid ButtonText
+  }
+  input[type=checkbox] {
+    appearance:auto
+  }
+  input[type=checkbox]::before,input[type=checkbox]::after {
+    display:none
+  }
+}
+html[data-solid] .glass {
+  background:var(--card)
+}
+html[data-solid] header.glass {
+  background:var(--bg)
+}
+html[data-solid] .viewer {
+  background:black
+}
+.inlineToast:empty {
+  display:none
+}
+.nav[aria-current=page] .house {
+  stroke-width:1.6
+}
+button,.act,.button,.btn,summary,.chip {
+  max-width:100%;
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+#settings .act,.explain .act {
+  flex-shrink:1
+}
+.setting .act {
+  justify-content:flex-start
+}
+.setting>span {
+  overflow-wrap:anywhere
+}
+dialog .setting {
+  flex-wrap:nowrap
+}
+dialog .setting>span {
+  flex:1 1 auto
+}
+#main:focus {
+  outline:none
+}
+.nav .icon {
+  stroke-width:1.9
+}
+@media(max-width:479px) {
+  .nav[href="#favorites"] {
+    flex:1.23
+  }
+  .heroArt {
+    width:31%
+  }
+  .caption,.note {
+    line-height:1.55
+  }
+  .note {
+    text-align:center
+  }
+  .heroText p {
+    font-size:var(--aux)
+  }
+  .hero .note {
+    gap:var(--s1)
+  }
+  .empty .muted {
+    font-size:var(--cap)
+  }
+  .entry .act {
+    max-width:100%
+  }
+  .actions {
+    align-items:stretch
+  }
+  .card .act,.setting .act {
+    flex-shrink:1
+  }
+}
+@media(max-width:359px) {
+  .heroArt {
+    width:27%
+  }
+  .heroText p {
+    font-size:var(--cap)
+  }
+}
+@media(max-width:767px) and (max-height:500px) {
+  html:focus-within body:has(input:focus,textarea:focus) #tabs {
+    display:none
+  }
+  header.glass {
+    position:relative
+  }
+}
+.timeline {
+  margin-inline:var(--s0)
+}
+.timeline .head {
+  left:0
+}
+.timeline canvas {
+  position:absolute;
+  left:22px;
+  width:calc(100% - 44px);
+}
+.timeline .track {
+  position:absolute;
+  inset:0 22px;
+  pointer-events:none;
+}
+@media(max-width:767px) {
+  .heroText p {
+    max-width:100%
+  }
+  header .utilities {
+    flex:none
+  }
+  .setting .act,.act {
+    overflow-wrap:anywhere
+  }
+  .notice {
+    overflow-wrap:anywhere
+  }
+  .hero .note {
+    justify-content:center
+  }
+}
+html[data-private] #privateBadge {
+  flex-shrink:1
+}
+@media(min-width:768px) and (max-width:1023px) {
+  html:not([data-mini]) .topTitle {
+    visibility:hidden
+  }
+}
+@media(max-width:479px) {
+  #recentHeading {
+    gap:var(--s1)
+  }
+  #recentHeading .act {
+    padding-inline:var(--s1)
+  }
+  .entry .clip {
+    white-space:normal;
+    display:-webkit-box;
+    -webkit-box-orient:vertical;
+    -webkit-line-clamp:2;
+  }
+  .hero .note {
+    display:block
+  }
+  .hero .note .icon {
+    display:none
+  }
+  .hero .note {
+    font-size:var(--cap)
+  }
+}
+@media(min-width:768px) {
+  .post .posttext {
+    font-size:var(--heading)
+  }
+  .post .quote .posttext {
+    font-size:var(--text)
+  }
+}
+#cleanRow {
+  padding-inline:var(--s1)
+}
+#cleanRow .act {
+  padding-block:var(--s1)
+}
+#cleanText:empty {
+  display:none
+}
+@media(max-width:600px) {
+  #cleanText {
+    flex:1 0 100%;
+    font-size:var(--cap);
+  }
+  #cleanRow {
+    gap:var(--s0);
+    justify-content:center;
+  }
+  #cleanRow .act {
+    flex-shrink:1
+  }
+}
+</style>
+</head>
+<body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<symbol id="logo" viewBox="0 0 64 64"><defs><linearGradient id="lg" x2="0" y2="1"><stop stop-color="#22a2ff"/><stop offset="1" stop-color="#0065f3"/></linearGradient></defs>
+<rect x="1" y="1" width="62" height="62" rx="16" fill="url(#lg)"/><path d="M14 23C14 12 18 8 28 8h11" fill="none" stroke="#fff" opacity=".14" stroke-width="2" stroke-linecap="round"/>
+<path fill="white" d="M22 43.5a10.8 10.8 0 0 1-2.9-21.2 13.4 13.4 0 0 1 25.6 1.5 10 10 0 0 1-1 19.7z"/><path d="M32 29v20m-8-8 8 8 8-8" fill="none" stroke="#087cff" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 29v20m-8-8 8 8 8-8" fill="none" stroke="white" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+<aside class="glass" aria-label="メインメニュー">
+<a href="#home" class="brand"><svg class="logo" aria-hidden="true"><use href="#logo"/></svg><span class="miniHide">Xダウンロード君</span></a>
+<nav id="sideNav" aria-label="ページ"></nav>
+<div class="asideEnd"><button class="status" id="apiBtn" aria-label="API通信状態を確認"></button><div class="between miniHide"><small>非公式ツール</small><small>v1.0.0</small></div></div>
+</aside>
+<nav id="tabs" aria-label="ページ" class="glass"></nav>
+<div class="shell">
+<header class="between glass">
+ <div class="row g3 topTools"><button class="round" id="collapse" data-icon="sidebar" title="サイドバーを切り替え" aria-label="サイドバーを切り替え"></button><span class="topTitle" id="title">ホーム</span>
+ <a href="#home" id="mobileName" class="brand"><svg class="logo" aria-hidden="true"><use href="#logo"/></svg>Xダウンロード君</a></div>
+ <div class="row utilities"><div id="privateBadge" class="chip" aria-label="プライベートモード" title="プライベートモード"><i data-icon="lock"></i><span>プライベート</span></div><button class="round muted" id="themeBtn"></button><button class="round muted" id="helpBtn" aria-label="使い方" title="使い方" data-icon="help"></button></div>
+</header>
+<main id="main" tabindex="-1">
+<div id="storageWarning" class="notice warn" role="status" hidden></div>
+<div id="job" aria-label="処理状況"></div>
+<section class="page" id="home" aria-labelledby="homeTitle">
+ <div class="card hero" id="hero">
+ <div class="heroText"><h1 id="homeTitle">Xダウンロード君</h1><p>Xのポストから動画や画像を保存</p></div>
+ <svg class="heroArt" role="presentation" aria-hidden="true" viewBox="0 0 300 164" fill="none" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+ <linearGradient id="film" x1=".2" y1="0" x2=".85" y2="1"><stop stop-color="#7fc9ff"/><stop offset=".44" stop-color="#338eff"/><stop offset="1" stop-color="#0554e9"/></linearGradient>
+ <linearGradient id="ice" x2=".4" y2="1"><stop stop-color="#fff"/><stop offset=".67" stop-color="#ecf5ff"/><stop offset="1" stop-color="#c4defe"/></linearGradient>
+ <linearGradient id="sky" x2=".2" y2="1"><stop stop-color="#73d5ff"/><stop offset="1" stop-color="#d6f6ff"/></linearGradient>
+ <linearGradient id="hill" x2=".2" y2="1"><stop stop-color="#2792ef"/><stop offset="1" stop-color="#5cb8ff"/></linearGradient>
+ <linearGradient id="disc" x1="0" x2="1" y1=".25" y2=".85"><stop stop-color="#fcffff"/><stop offset="1" stop-color="#d0e6ff"/></linearGradient>
+ <linearGradient id="shine" x2=".62" y2="1"><stop stop-color="white" stop-opacity=".6"/><stop offset=".65" stop-color="white" stop-opacity="0"/></linearGradient>
+ <filter id="softshade" x="-70%" y="-70%" width="240%" height="270%"><feDropShadow dx="1" dy="8" stdDeviation="7" flood-color="#2365d1" flood-opacity=".24"/></filter>
+ <filter id="tinyshade" x="-70%" y="-70%" width="240%" height="250%"><feDropShadow dy="3" dx="0" stdDeviation="2.4" flood-color="#0045ae" flood-opacity=".32"/></filter>
+ <clipPath id="crop"><rect width="77" height="61" x="11" y="10" rx="9"/></clipPath>
+ </defs>
+ <g stroke="#8fc5ff" stroke-width="1.25" opacity=".5"><path d="M47 114C-9 91 93 44 173 35s128 3 86 37" stroke-dasharray="3 6"/><path d="M28 107c-5 23 51 33 129 15s126-40 121-62c-1-6-5-9-13-11"/></g>
+ <g fill="#73b6ff"><path d="M44 46q8 0 8-9 0 9 8 9-8 0-8 9 0-9-8-9M238 29q6 0 6-7 0 7 6 7-6 0-6 7 0-7-6-7M249 112q9 0 9-10 0 10 9 10-9 0-9 10 0-10-9-10"/><circle cx="34" cy="80" r="3"/><circle cx="114" cy="27" r="2.5"/></g>
+ <g transform="translate(52 58) rotate(-14 49 41)" filter="url(#softshade)">
+ <rect width="98" height="82" y="3" rx="16" fill="#95bff3"/><rect width="98" height="82" rx="16" fill="url(#ice)" stroke="white" stroke-width="2"/>
+ <g clip-path="url(#crop)"><rect width="77" height="61" x="11" y="10" fill="url(#sky)"/><circle cx="30" cy="27" r="8" fill="#fffef0"/><path d="m9 57 20-16q4-3 8 0l34 28-58 12z" fill="#68c8e9"/><path d="m11 75 47-40q5-4 9 1l26 23v19z" fill="url(#hill)"/></g>
+ </g>
+ <g transform="translate(120 34) rotate(11 55 43)" filter="url(#softshade)">
+ <rect width="111" height="86" y="4" rx="19" fill="#0752cf"/><rect width="111" height="86" rx="19" fill="url(#film)" stroke="#c2eaff" stroke-width="1.6"/>
+ <path d="M3 19Q4 3 21 3h74Q81 6 68 17T3 56Z" fill="url(#shine)" opacity=".65"/>
+ <path d="M46 23c-3-2-7-.3-7 4v33c0 4.4 4 6 7 4l29-17q5-3.6 0-7z" fill="url(#ice)" filter="url(#tinyshade)"/>
+ </g>
+ <g transform="translate(220 113)" filter="url(#softshade)"><circle r="29" cy="2" fill="#91bbf7"/><circle r="29" fill="url(#disc)" stroke="white" stroke-width="1.7"/><path d="M0-14v25m-10-9L0 12 10 2" stroke="#0678fa" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>
+ </svg>
+ <form id="urlForm" class="stack g4" novalidate>
+  <div class="urlBox" id="urlBox"><i data-icon="link"></i><input type="url" inputmode="url" id="url" aria-label="XのポストURL" aria-describedby="disclose" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="4096" placeholder="https://x.com/username/status/...">
+  <button type="button" class="round" id="clearUrl" aria-label="URLをクリア" data-icon="clear" hidden></button>
+  <button type="button" id="paste" class="middle" aria-label="貼り付け"><i data-icon="clipboard"></i><span>貼り付け</span></button></div>
+  <div id="cleanRow" class="between aux" hidden><span class="muted grow clip" id="cleanText"></span><button type="button" id="cleanCopy" class="act"><i data-icon="copy" data-size="16"></i>整理したURLをコピー</button></div>
+  <div id="urlMsg" hidden role="alert" class="stack g2 aux"></div>
+  <button id="submit" class="btn primary full" type="submit"><i data-icon="download"></i>ポストを取得</button>
+  <p class="note" id="disclose"><i data-icon="shield" data-size="16"></i>取得時にポストIDをFxTwitter APIに送信します</p>
+ </form>
+ </div>
+ <div id="result" class="stack" hidden></div>
+ <section aria-labelledby="recentTitle" id="recent">
+  <div class="between" id="recentHeading"><h2 class="row g2" id="recentTitle"><i data-icon="history" class="sectionIcon"></i>最近の履歴</h2><a href="#history" class="act">すべて見る<i data-icon="right" data-size="16"></i></a></div>
+  <div class="card" id="recentList"></div>
+ </section>
+ <details class="panel" id="help"><summary><span class="row g3"><i class="sectionIcon" data-icon="help"></i>使い方</span><i data-icon="down" data-size="20"></i></summary>
+ <div class="explain stack g4" id="how">
+ <ol><li>Xの「共有」から公開ポストへのリンクをコピーします。</li><li>URLを貼り付けて「ポストを取得」を押します。入力時には通信しません。</li><li>添付と画質を選び、保存するファイルを準備します。変換せずに保存するときは「オリジナル」を選びます。</li><li>ファイル名と容量を確認し「端末に保存」を押します。ブラウザの保存画面で保存先を確認してください。</li></ol>
+ <p>端末の動画や音声は「変換」から選択します。変換エンジンは必要時に読み込みます。ファイル本体は外部に送信しません。</p>
+ <p>これはXの公式サービスではありません。取得時に第三者のFxTwitter APIへポストIDを送り、画像や動画はXの配信元から読み込みます。</p>
+ <p>自分の投稿や、保存・再利用の許可がある公開コンテンツに限ってご利用ください。非公開、保存禁止、権利保護のある素材は対象外です。保存可否がわからないときは元のポストで確認してください。</p>
+ <p>ブラウザが直接取得を制限する場合は、許可のあるメディアを開き、ブラウザの保存操作をお使いください。視聴と保存・変換の可否は異なります。</p>
+ </div></details>
+</section>
+<section class="page" id="convert" hidden aria-labelledby="convertTitle"><h1 id="convertTitle">変換</h1>
+<div class="card stack g4"><div class="drop stack g4" id="drop"><i data-icon="folder" data-size="32"></i><h3>動画・音声を選択</h3><p class="muted aux">ここにファイルをドロップするか、端末から選択してください。</p><input hidden type="file" accept="video/*,audio/*,.mkv,.mov,.m4a,.flac,.ogg,.webm,.aac,.wav,.avi,.opus,.m4v,.ts,.mpg,.wmv" id="file"><button class="btn primary" id="pickFile"><i data-icon="plus"></i>ファイルを選択</button></div>
+<p class="note"><i data-icon="lock" data-size="16"></i>ファイルは端末内で処理します。変換時は初回に約31MBのエンジンを読み込みます。</p></div>
+<div id="local" hidden class="stack"></div>
+</section>
+<section class="page" hidden id="favorites" aria-label="お気に入り"></section>
+<section class="page" hidden id="history" aria-label="履歴"></section>
+<section class="page" hidden id="settings" aria-label="設定"></section>
+</main>
+<footer>© Xダウンロード君　·　X公式とは関係のない非公式ツールです</footer>
+</div>
+<div id="toast" class="glass" role="status" aria-live="polite"></div>
+<div id="live" class="sr" role="status" aria-live="polite"></div>
+<noscript>このアプリを使用するにはJavaScriptを有効にしてください。</noscript>
+<script>
+'use strict';
+
+// UI primitives. Only fixed path data is used for interface icons.
+const paths = {
+  home: 'M3 10.3 12 3l9 7.3V20a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z',
+  convert: 'M3 8h17l-4.5-4.5M21 16H4l4.5 4.5',
+  star: 'M12 2.5 15 9l7 .9-5.2 4.9 1.4 7-6.2-3.5-6.2 3.5 1.4-7L2 9.9 9 9z',
+  history: 'M3 5v5h5M3.3 10a9 9 0 1 1 1.3 7M12 7v5l3 2',
+  settings: 'M9.7 2h4.6l.6 2.5 2 .95 2.45-.9 2.25 4-1.92 1.75v3.4l1.92 1.75-2.25 4-2.45-.9-2 .95-.6 2.5H9.7l-.6-2.5-2-.95-2.45.9-2.25-4 1.92-1.75v-3.4L2.4 8.55l2.25-4 2.45.9 2-.95zM15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0',
+  sidebar: 'M5 4h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V6q0-2 2-2ZM9 4v16',
+  moon: 'M21 14.1A9.3 9.3 0 0 1 9.9 3 9.3 9.3 0 1 0 21 14.1Z',
+  sun: 'M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5',
+  help: 'M22 12A10 10 0 1 1 2 12a10 10 0 1 1 20 0M9 9a3.1 3.1 0 1 1 5 2.4q-2 1.2-2 2.7M12 17.5h.01',
+  link: 'M10 13.8a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1.7 1.7M14 10.2a5 5 0 0 0-7.1 0l-3 3A5 5 0 0 0 11 20.3l1.7-1.7',
+  clipboard: 'M9 5H6Q4 5 4 7v13q0 2 2 2h12q2 0 2-2V7q0-2-2-2h-3M10 2.5h4q1.5 0 1.5 1.5v1.5q0 1.5-1.5 1.5h-4q-1.5 0-1.5-1.5V4q0-1.5 1.5-1.5Z',
+  download: 'M12 2.5v12m-5-5 5 5 5-5M3.5 15v3.5q0 2 2 2h13q2 0 2-2V15',
+  shield: 'M12 2 3.5 5.5v5.2q0 7.2 8.5 11.3 8.5-4.1 8.5-11.3V5.5ZM8.5 12l2.4 2.4 4.8-5',
+  right: 'm9 5 7 7-7 7',
+  down: 'm5 9 7 7 7-7',
+  clear: 'M6 6l12 12M18 6 6 18',
+  plus: 'M12 4v16M4 12h16',
+  check: 'M4 12l5 5L20 6',
+  lock: 'M6 10h12q2 0 2 2v8q0 2-2 2H6q-2 0-2-2v-8q0-2 2-2M7 10V7a5 5 0 0 1 10 0v3M12 15v2',
+  folder: 'M2 6q0-2 2-2h5l3 3h8q2 0 2 2v9q0 2-2 2H4q-2 0-2-2ZM2 10h20',
+  image: 'M5 3h14q2 0 2 2v14q0 2-2 2H5q-2 0-2-2V5q0-2 2-2M3 17l5-5 4 4 5-6 4 5M10 8a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0',
+  external: 'M14 3h7v7M21 3 11 13m-1-9H5Q3 4 3 6v13q0 2 2 2h13q2 0 2-2v-5',
+  more: 'M5 12h.1M12 12h.1m6.9 0h.1',
+  play: 'M7 4v16l13-8Z',
+  reply: 'M21 11q0 5.5-6.2 8.2L10 22v-3C-1 18 1-2 16 4q5 2 5 7Z',
+  repost: 'M2 9l4-4 4 4M6 5v11q0 3 3 3h4m9-4-4 4-4-4m4 4V8q0-3-3-3h-4',
+  heart: 'M12 21C-7 9 5-2 12 6 19-2 31 9 12 21Z',
+  views: 'M4 20V9m5 11V3m5 17v-8m5 8V6',
+  bookmark: 'M5 21V5q0-2 2-2h10q2 0 2 2v16l-7-4Z',
+  copy: 'M9 8h10q2 0 2 2v9q0 2-2 2H10q-2 0-2-2V9Q8 8 9 8M4 16q-1 0-1-2V5q0-2 2-2h9q2 0 2 1',
+  delete: 'M3 6h18M9 6V3h6v3m-10 0 1.5 15h11L19 6M10 10v7m4-7v7',
+  film: 'M4 4h16a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1M7 4v16M17 4v16M3 9h4m10 0h4M3 15h4m10 0h4',
+  audio: 'M9 17V6l11-3v12M9 17a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0m11-2a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0'
+};
+const $ = id => document.getElementById(id),
+  root = document.documentElement,
+  ns = 'http://www.w3.org/2000/svg';
+
+function el(tag, cls, ...kids) {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  n.append(...kids.filter(k => k !== undefined && k !== null && k !== false));
+  return n
+}
+
+function svg(tag, attrs) {
+  const n = document.createElementNS(ns, tag);
+  for (const k in attrs) n.setAttribute(k, attrs[k]);
+  return n
+}
+
+function icon(name, size = 24, extra = '') {
+  const n = svg('svg', {
+      viewBox: '0 0 24 24',
+      class: 'icon i' + size + ' ' + extra,
+      'aria-hidden': 'true'
+    }),
+    p = svg('path', {
+      d: paths[name]
+    });
+  if (name === 'more') p.setAttribute('stroke-width', 3.7);
+  if (name === 'play') p.setAttribute('fill', 'currentColor');
+  n.append(p);
+  return n
+}
+
+function badge() {
+  const n = svg('svg', {
+    viewBox: '0 0 24 24',
+    class: 'verify',
+    role: 'img',
+    'aria-label': '認証済み'
+  });
+  n.append(svg('path', {
+    fill: 'currentColor',
+    d: 'M12 1 15 3l3.5.3 1.1 3.2 2.8 2.3-.7 3.3.7 3.3-2.8 2.2-1.1 3.2L15 21l-3 2-3-2-3.5-.2-1.1-3.2-2.8-2.2.7-3.3-.7-3.3 2.8-2.3 1.1-3.2L9 3Z'
+  }), svg('path', {
+    d: 'm7.8 12 2.8 2.8 5.8-6',
+    stroke: 'white',
+    'stroke-width': 2.2,
+    fill: 'none'
+  }));
+  return n
+}
+document.querySelectorAll('[data-icon]').forEach(n => {
+  if (n.matches('button')) n.append(icon(n.dataset.icon));
+  else n.replaceWith(icon(n.dataset.icon, n.dataset.size || 24, n.className))
+});
+$('favicon').href = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="' + ns +
+  '" viewBox="0 0 64 64">' + $('logo').innerHTML + '</svg>');
+const span = (t, c = '') => el('span', c, t),
+  stack = (...v) => el('div', 'stack g3', ...v),
+  row = (...v) => el('div', 'row', ...v),
+  wrap = (...v) => el('div', 'wrap', ...v),
+  info = t => el('p', 'muted aux', t),
+  detail = (t, ...v) => el('details', '', el('summary', '', t, icon('down', 20)), ...v);
+
+function label(n, t) {
+  n.setAttribute('aria-label', t);
+  n.title = t;
+  return n
+}
+
+function btn(t, ic, fn, c = 'btn') {
+  const b = el('button', c, ic && icon(ic, 20), t ? span(t) : null);
+  b.type = 'button';
+  b.onclick = fn;
+  return b
+}
+
+function round(t, ic, fn) {
+  return label(btn('', ic, fn, 'round'), t)
+}
+
+function link(t, u, cls = 'act', ic = 'external') {
+  const a = el('a', cls, ic && icon(ic, 20), t);
+  a.href = u;
+  a.target = '_blank';
+  a.rel = 'noopener noreferrer';
+  return a
+}
+
+function select(opts, v, cb) {
+  const n = el('select');
+  for (const o of opts) {
+    const [k, t, off] = Array.isArray(o) ? o : [o, o];
+    const opt = new Option(t, k);
+    opt.disabled = !!off;
+    n.add(opt)
+  }
+  if (v != null) n.value = v;
+  if (n.selectedIndex < 0 || n.selectedOptions[0]?.disabled) n.selectedIndex = [...n.options].findIndex(o => !o
+    .disabled);
+  if (cb) n.onchange = () => cb(n.value);
+  return n
+}
+
+function input(type, value) {
+  const n = el('input');
+  n.type = type;
+  if (type === 'checkbox') n.checked = value;
+  else n.value = value;
+  return n
+}
+
+function range(lo, hi, step, v) {
+  const n = input('range', 0);
+  n.min = lo;
+  n.max = hi;
+  n.step = step;
+  n.value = v;
+  return n
+}
+const field = (t, n, c = 'field') => el('label', c, span(t), n);
+
+function check(t, val, cb, c = 'checkline') {
+  const n = input('checkbox', val);
+  n.onchange = () => cb(n.checked);
+  return field(t, n, c)
+}
+
+function set(n, ...kids) {
+  n.replaceChildren(...kids.filter(v => v !== null && v !== false && v !== undefined));
+  if (!n.classList.contains('page')) n.hidden = !n.hasChildNodes();
+  return n
+}
+
+function listen(n, evt, f) {
+  n.addEventListener(evt, f);
+  return () => n.removeEventListener(evt, f)
+}
+const wait = ms => new Promise(r => setTimeout(r, ms)),
+  say = t => {
+    $('live').textContent = t
+  };
+let toastTimer;
+
+function toast(t) {
+  const d = document.querySelector('dialog[open] .inlineToast') || $('toast');
+  d.textContent = t;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    d.textContent = '';
+    $('toast').textContent = ''
+  }, 3600)
+}
+
+function modal(t, kids = [], cls = '') {
+  const d = el('dialog', 'glass ' + cls),
+    prev = document.activeElement,
+    body = el('div', 'modalBody stack g4', ...kids);
+  const msg = el('div', 'inlineToast blue aux');
+  msg.setAttribute('role', 'status');
+  body.append(msg);
+  d.append(el('div', 'modalHead between', el('h2', 'grow', t), round('閉じる', 'clear', () => d.close())), body);
+  d.setAttribute('aria-label', t);
+  d.onclick = e => {
+    if (e.target === d && e.clientX < d.getBoundingClientRect().left) d.close()
+  };
+  document.body.append(d);
+  d.addEventListener('close', () => {
+    d.querySelectorAll('video,audio').forEach(stopMedia);
+    d.remove();
+    if (prev?.isConnected) prev.focus({
+      preventScroll: true
+    })
+  }, {
+    once: true
+  });
+  d.showModal();
+  return d
+}
+const ask = (t, msg, yes = '続ける', danger = false) => new Promise(resolve => {
+  const d = modal(t, [el('p', 'pre', msg), el('div', 'actions', btn('キャンセル', null, () => d.close()), btn(yes, null,
+    () => d.close('yes'), danger ? 'btn danger' : 'btn primary'))]);
+  d.addEventListener('close', () => resolve(d.returnValue === 'yes'), {
+    once: true
+  });
+});
+async function copy(t) {
+  try {
+    await navigator.clipboard.writeText(t);
+    toast('コピーしました')
+  } catch {
+    const a = el('textarea');
+    a.value = t;
+    a.readOnly = true;
+    a.rows = 5;
+    modal('手動でコピー', [info('クリップボードにアクセスできません。選択した文字をコピーしてください。'), a]);
+    a.select()
+  }
+}
+
+function dropZone(n, fn) {
+  for (const e of ['dragenter', 'dragover']) n.addEventListener(e, a => {
+    a.preventDefault();
+    n.classList.add('drag')
+  });
+  for (const e of ['dragleave', 'drop']) n.addEventListener(e, a => {
+    a.preventDefault();
+    n.classList.remove('drag');
+    if (e === 'drop') fn(a.dataTransfer)
+  })
+}
+const defaults = {
+  theme: 'system',
+  solid: false,
+  motion: false,
+  quality: 'max',
+  video: 'orig',
+  fps: 'orig',
+  vq: 'high',
+  audio: 'mp3',
+  bitrate: '192',
+  sample: 'orig',
+  image: 'orig',
+  iq: 92,
+  scale: '2',
+  template: '{username}_{postid}_{index}_{resolution}',
+  confirm: true,
+  private: false,
+  history: true
+};
+const KEY = 'xdk.preferences.1',
+  cfg = {
+    ...defaults
+  };
+
+function storageWarn(t) {
+  $('storageWarning').hidden = false;
+  $('storageWarning').textContent = t
+}
+try {
+  const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
+  for (const k in defaults)
+    if (typeof saved[k] === typeof defaults[k]) cfg[k] = saved[k]
+} catch {
+  storageWarn('設定を読み込めません。このタブ内の設定を使います。')
+}
+const darkQuery = matchMedia('(prefers-color-scheme:dark)'),
+  smallQuery = matchMedia('(max-width:1023px)'),
+  solidQuery = matchMedia('(prefers-reduced-transparency:reduce)');
+
+function apply() {
+  const dark = cfg.theme === 'dark' || (cfg.theme === 'system' && darkQuery.matches);
+  for (const [attr, val] of Object.entries({
+      dark,
+      private: cfg.private,
+      motion: cfg.motion,
+      solid: cfg.solid || solidQuery.matches || !window.CSS || !(CSS.supports('backdrop-filter', 'blur(1px)') || CSS
+        .supports('-webkit-backdrop-filter', 'blur(1px)'))
+    })) root.toggleAttribute('data-' + attr, val);
+  document.querySelector('meta[name=theme-color]').content = dark ? '#000000' : '#F5F5F7';
+  label(set($('themeBtn'), icon(dark ? 'sun' : 'moon', 24)), dark ? 'ライトモードに切り替え' : 'ダークモードに切り替え');
+  $('themeBtn').onclick = () => {
+    cfg.theme = dark ? 'light' : 'dark';
+    prefs();
+    if (page === 'settings') renderSettings()
+  };
+}
+
+function prefs() {
+  apply();
+  try {
+    localStorage.setItem(KEY, JSON.stringify(cfg))
+  } catch {
+    storageWarn('設定を保存できません。このタブを閉じるとリセットされます。')
+  }
+}
+for (const q of [darkQuery, solidQuery]) q.addEventListener?.('change', apply);
+const routes = {
+  home: ['ホーム', 'home'],
+  convert: ['変換', 'convert'],
+  favorites: ['お気に入り', 'star'],
+  history: ['履歴', 'history'],
+  settings: ['設定', 'settings']
+};
+let page = '',
+  mini = smallQuery.matches;
+
+function sidebar(v) {
+  mini = v;
+  root.toggleAttribute('data-mini', mini);
+  $('collapse').setAttribute('aria-expanded', String(!mini))
+}
+sidebar(mini);
+smallQuery.addEventListener?.('change', e => sidebar(e.matches));
+$('collapse').onclick = () => sidebar(!mini);
+for (const n of [$('tabs'), $('sideNav')])
+  for (const [k, [name, i]] of Object.entries(routes)) {
+    const a = el('a', 'nav', icon(i, 24, k === 'home' ? 'house' : ''), span(name, n.id === 'tabs' ? '' : 'miniHide'));
+    a.href = '#' + k;
+    label(a, name);
+    a.onclick = () => {
+      if (smallQuery.matches) sidebar(true)
+    };
+    n.append(a)
+  }
+
+function jump(k) {
+  if (page === k) route();
+  else location.hash = k
+}
+
+function route() {
+  const k = Object.hasOwn(routes, location.hash.slice(1)) ? location.hash.slice(1) : 'home';
+  const old = page;
+  page = k;
+  for (const key in routes) {
+    $(key).hidden = key !== page;
+    if (key !== page) $(key).querySelectorAll('video,audio').forEach(v => v.pause())
+  }
+  for (const a of document.querySelectorAll('nav a')) {
+    if (a.hash === '#' + page) a.setAttribute('aria-current', 'page');
+    else a.removeAttribute('aria-current')
+  }
+  $('title').textContent = routes[k][0];
+  document.title = routes[k][0] + ' · Xダウンロード君';
+  if (k === 'settings') renderSettings();
+  if (k === 'favorites' || k === 'history') listView(k);
+  if (k === 'home') recent();
+  if (old && old !== page) {
+    $('main').focus({
+      preventScroll: true
+    });
+    say(routes[k][0])
+  }
+  window.scrollTo(0, 0)
+}
+$('helpBtn').onclick = () => {
+  const h = $('how').cloneNode(true);
+  h.removeAttribute('id');
+  modal('使い方', [h])
+};
+const fmt = n => Number(n).toLocaleString('ja-JP'),
+  positive = v => typeof v === 'number' && Number.isFinite(v) && v > 0 ? v : 0,
+  txt = v => typeof v === 'string' ? v : '';
+
+function bytes(n) {
+  if (!Number.isFinite(n) || n < 0) return '';
+  const i = Math.max(0, Math.min(3, Math.floor(Math.log(n || 1) / Math.log(1024))));
+  return (n / 1024 ** i).toLocaleString('ja-JP', {
+    maximumFractionDigits: i ? 2 : 0
+  }) + ' ' + ['B', 'KB', 'MB', 'GB'][i]
+}
+const pad = (n, l = 2) => String(n).padStart(l, '0');
+
+function clock(n, precise = true) {
+  if (!Number.isFinite(n) || n < 0) return '';
+  const ms = Math.round(n * 1000),
+    s = Math.floor(ms / 1000);
+  return (precise || s >= 3600 ? pad(Math.floor(s / 3600)) + ':' : '') + pad(Math.floor(s / 60) % 60) + ':' + pad(s %
+    60) + (precise ? '.' + pad(ms % 1000, 3) : '')
+}
+
+function unclock(s) {
+  const m = /^(\d{1,4}):([0-5]\d):([0-5]\d)(?:\.(\d{1,3}))?$/.exec(s.trim());
+  return m ? +m[1] * 3600 + (+m[2]) * 60 + Number(m[3] + '.' + (m[4] || 0)) : NaN
+}
+
+function dateText(ms) {
+  if (!ms || !Number.isFinite(new Date(ms).getTime())) return '';
+  const d = new Date(ms),
+    h = d.getHours();
+  return (h >= 12 ? '午後' : '午前') + (h % 12 || 12) + ':' + pad(d.getMinutes()) + ' · ' + d.getFullYear() + '年' + (d
+    .getMonth() + 1) + '月' + d.getDate() + '日'
+}
+
+function compact(n) {
+  for (const [unit, k] of [
+      [1e8, '億'],
+      [1e4, '万']
+    ])
+    if (n >= unit) return (Math.round(n / unit * 10) / 10) + k;
+  return fmt(n)
+}
+const dims = f => f?.w && f?.h ? f.w + ' × ' + f.h : '',
+  res = f => f?.w && f?.h ? Math.min(f.w, f.h) + 'p' : '',
+  join = (...v) => v.filter(Boolean).join(' · ');
+
+function stopMedia(v) {
+  if (!v) return;
+  v.pause();
+  v.removeAttribute('src');
+  v.load()
+}
+
+function obj(blob) {
+  return URL.createObjectURL(blob)
+}
+
+function revoke(url) {
+  if (url?.startsWith('blob:')) URL.revokeObjectURL(url)
+}
+
+function abort() {
+  return new DOMException('キャンセルしました。', 'AbortError')
+}
+
+function guard(signal) {
+  if (signal?.aborted) throw abort()
+}
+
+function showError(n, t, raw) {
+  set(n, el('p', 'bad', t), raw ? detail('技術的な詳細', el('small', 'pre', String(raw).slice(0, 1200))) : null)
+}
+
+function error(t, raw) {
+  return Object.assign(new Error(t), {
+    raw,
+    user: true
+  })
+}
+
+function userError(e, fallback) {
+  return e?.user ? e.message : /memory|allocation|out of bounds|large/i.test(String(e)) ?
+    'メモリが不足している可能性があります。ファイルを小さくするか、出力サイズを下げてください。' : fallback
+}
+
+// FxEmbed v2. A post ID never passes through a numeric conversion.
+const apiBase = 'https://api.fxtwitter.com/2/status/',
+  idPattern = /^\d{2,20}$/,
+  userPattern = /^[A-Za-z0-9_]{1,15}$/;
+
+function parseURL(raw) {
+  const s = txt(raw).trim();
+  if (!s) throw error('XのポストURLを入力してください。');
+  let u;
+  try {
+    u = new URL(s)
+  } catch {
+    throw error('URLの形式が正しくありません。https:// から入力してください。')
+  }
+  if (!['https:', 'http:'].includes(u.protocol) || u.port || u.username || u.password || /[\s\\]/u.test(s) || s.length >
+    4096) throw error('正しいポストURLを1件だけ入力してください。');
+  if (!['x.com', 'www.x.com', 'twitter.com', 'www.twitter.com', 'mobile.twitter.com', 'mobile.x.com'].includes(u
+      .hostname)) throw error('Xまたは旧TwitterのポストURLを入力してください。');
+  const m = /^\/(i\/web|[A-Za-z0-9_]{1,15})\/status\/(\d{2,20})(?:\/(?:video|photo)\/[1-9]\d*)?\/?$/.exec(u.pathname);
+  if (!m) throw error('ポストIDを確認できません。「/status/数字」を含むURLを入力してください。');
+  return {
+    id: m[2],
+    url: 'https://x.com/' + m[1] + '/status/' + m[2]
+  }
+}
+
+function safeAsset(value, video = false) {
+  try {
+    const u = new URL(value);
+    if (u.protocol !== 'https:' || u.username || u.password || u.port || !((video ? ['video.twimg.com'] : [
+        'pbs.twimg.com', 'abs.twimg.com'
+      ]).includes(u.hostname))) return '';
+    return u.href
+  } catch {
+    return ''
+  }
+}
+
+function extOf(url) {
+  try {
+    const u = new URL(url);
+    return (u.pathname.match(/\.(mp4|webm|m3u8|gif|jpg|jpeg|png|webp|avif)$/i)?.[1] || u.searchParams.get('format') ||
+      '').toLowerCase()
+  } catch {
+    return ''
+  }
+}
+const kinds = {
+  photo: '画像',
+  video: '動画',
+  gif: 'GIF',
+  audio: '音声',
+  card: '投稿画像'
+};
+const restricted = o => !!(o && (o.downloadable === false || o.allow_download === false || o.allow_downloads ===
+  false || o.download_allowed === false || o.is_downloadable === false || o.can_download === false || o.drm ===
+  true || o.is_drm === true || o.media_availability?.status === 'Unavailable' || o.ext_media_availability
+  ?.status === 'Unavailable' || o.media_results?.result?.media_info?.allow_download === false));
+
+function asset(m) {
+  if (!m || !['video', 'photo', 'gif'].includes(m.type)) return null;
+  const gif = m.type === 'gif',
+    photo = m.type === 'photo' || (gif && !!safeAsset(m.url) && !m.formats?.length);
+  const thumb = safeAsset(photo ? m.url : m.thumbnail_url),
+    base = {
+      kind: m.type,
+      photo,
+      gif,
+      thumb,
+      w: positive(m.width),
+      h: positive(m.height),
+      duration: positive(m.duration),
+      alt: txt(m.altText),
+      blocked: restricted(m)
+    };
+  if (photo) return thumb ? {
+    ...base,
+    formats: [{
+      url: thumb,
+      ext: extOf(thumb) || 'jpg',
+      w: base.w,
+      h: base.h,
+      size: positive(m.filesize)
+    }]
+  } : null;
+  const formats = new Map();
+  let hls = false;
+  for (const x of [...(Array.isArray(m.formats) ? m.formats : []), {
+      url: m.url,
+      size: m.filesize
+    }]) {
+    if (!x) continue;
+    const url = safeAsset(x.url, true);
+    if (!url) continue;
+    if (restricted(x)) {
+      base.blocked = true;
+      continue
+    }
+    const ext = extOf(url) || txt(x.container).toLowerCase() || (x.url === m.url && m.format === 'video/mp4' ? 'mp4' :
+      '');
+    if (ext === 'm3u8') {
+      hls = true;
+      continue
+    }
+    if (!['mp4', 'webm'].includes(ext)) continue;
+    const match = new URL(url).pathname.match(/\/([1-9]\d{1,4})x([1-9]\d{1,4})\//);
+    const prev = formats.get(url) || {},
+      w = positive(x.width) || Number(match?.[1]) || prev.w || 0,
+      h = positive(x.height) || Number(match?.[2]) || prev.h || 0;
+    formats.set(url, {
+      url,
+      ext,
+      w,
+      h,
+      codec: txt(x.codec).slice(0, 32) || prev.codec || '',
+      rate: positive(x.bitrate) || prev.rate || 0,
+      size: positive(x.size) || prev.size || 0
+    })
+  }
+  const list = [...formats.values()].sort((a, b) => (b.ext === 'mp4') - (a.ext === 'mp4') || b.w * b.h - a.w * a.h || b
+    .rate - a.rate);
+  if (list.length === 1 && gif && !list[0].w) {
+    list[0].w = base.w;
+    list[0].h = base.h
+  }
+  return {
+    ...base,
+    formats: list,
+    hls
+  }
+}
+
+function normalize(s, expected, quote = false) {
+  if (!s || typeof s !== 'object' || (s.type && s.type !== 'status') || typeof s.id !== 'string' || !idPattern.test(s
+      .id) || s.id !== expected || !s.author || typeof s.text !== 'string') throw error(
+    'ポストのデータ形式を確認できません。APIの仕様が変わった可能性があります。');
+  const a = s.author;
+  if (a.protected === true) throw error('このポストは非公開です。');
+  const user = userPattern.test(txt(a.screen_name)) ? a.screen_name : '',
+    url = 'https://x.com/' + (user || 'i') + '/status/' + s.id;
+  const pack = s.media || {},
+    all = Array.isArray(pack.all) && pack.all.length ? pack.all : [...[pack.photos, pack.videos].filter(Array.isArray)
+      .flat()
+    ];
+  const media = all.map(asset).filter(Boolean);
+  const blocked = restricted(s) || restricted(pack);
+  if (blocked) media.forEach(m => m.blocked = true);
+  let q = null;
+  if (!quote && s.quote?.type !== 'tombstone' && s.quote?.id) {
+    try {
+      q = normalize(s.quote, s.quote.id, true)
+    } catch {}
+  }
+  const stats = [
+    ['reply', '返信', s.replies],
+    ['repost', 'リポスト', s.reposts],
+    ['heart', 'いいね', s.likes],
+    ['views', '表示', s.views],
+    ['bookmark', 'ブックマーク', s.bookmarks]
+  ].filter(([, l, n]) => Number.isFinite(n) && n >= 0);
+  return {
+    id: s.id,
+    user,
+    name: txt(a.name),
+    avatar: safeAsset(a.avatar_url),
+    verified: a.verification?.verified === true,
+    text: s.text,
+    url,
+    date: positive(s.created_timestamp) * 1000 || Date.parse(s.created_at) || 0,
+    stats,
+    media,
+    quote: q,
+    missing: all.length !== media.length || !!pack.external || !!pack.broadcast,
+    blocked,
+    sensitive: s.possibly_sensitive === true
+  }
+}
+const api = {
+  state: '未確認',
+  time: 0,
+  http: 0,
+  ms: null,
+  until: 0
+};
+let request = null,
+  post = null,
+  remote = null,
+  local = null,
+  cache = new Map(),
+  coolTimer = 0;
+
+function apiInfo() {
+  const c = {
+    '正常': 'ok',
+    '通信中': 'blue',
+    '通信エラー': 'bad',
+    '利用制限中': 'warn',
+    '応答遅延': 'warn'
+  } [api.state] || 'muted';
+  const b = $('apiBtn');
+  b.className = 'status ' + c;
+  label(set(b, span('', 'dot'), span('API通信', 'miniHide muted'), span(api.state, 'miniHide caption')), 'API通信　' + api
+    .state);
+  if ($('apiInfo')) set($('apiInfo'), el('div', 'row ' + c, span('', 'dot'), span(api.state, 'bold')), info(join(api
+      .time && '最終確認 ' + dateText(api.time), api.http && 'HTTP ' + api.http, api.ms !== null && api.ms + ' ms')),
+    info(api.until > Date.now() ? '再試行可能 ' + new Date(api.until).toLocaleString('ja-JP') : request ? '確認中です。' :
+      '手動で取得できます。'))
+}
+$('apiBtn').onclick = () => {
+  jump('settings');
+  setTimeout(() => $('apiInfo')?.scrollIntoView({
+    block: 'center'
+  }), 60)
+};
+
+function cooldown(value) {
+  const seconds = value && /^\d+$/.test(value) ? Number(value) : null;
+  api.until = seconds !== null ? Date.now() + Math.max(1, seconds) * 1000 : Math.max(Date.now() + 1000, Date.parse(
+    value) || Date.now() + 60000);
+  clearTimeout(coolTimer);
+  const checkTime = () => {
+    const left = api.until - Date.now();
+    if (left > 0) {
+      coolTimer = setTimeout(checkTime, Math.min(left + 30, 2147483647));
+      return
+    }
+    api.until = 0;
+    apiInfo();
+    syncSubmit();
+    if ($('retry')) $('retry').disabled = false
+  };
+  checkTime()
+}
+
+function syncSubmit() {
+  const n = $('submit');
+  set(n, icon(request ? 'clear' : 'download', 24), request ? '取得をキャンセル' : 'ポストを取得');
+  n.disabled = !request && Date.now() < api.until
+}
+const reasonText = {
+  deleted: 'このポストは削除されています。',
+  private: 'このポストは非公開です。',
+  suspended: '投稿者のアカウントは利用できません。',
+  blocked: 'このポストにはアクセス制限があります。',
+  unavailable: '現在このポストを取得できません。'
+};
+
+function interpret(data, http, id, retryHeader) {
+  const code = data?.code,
+    s = data?.status;
+  if (http === 429 || code === 429) {
+    cooldown(retryHeader);
+    throw error('現在、アクセスが集中しています。' + new Date(api.until).toLocaleTimeString('ja-JP') + ' 以降に再試行してください。')
+  }
+  if (s?.type === 'tombstone') throw error(Object.hasOwn(reasonText, s.reason) ? reasonText[s.reason] : reasonText
+    .unavailable);
+  if (http === 404 || code === 404) throw error('ポストが見つかりません。削除されたか、公開状態が変わった可能性があります。');
+  if ([401, 403, 451].includes(http) || [401, 403, 451].includes(code)) throw error('非公開またはアクセスが制限されたポストです。');
+  if (http < 200 || http >= 300) throw error('ポストを取得できませんでした。時間をおいて再試行してください。', 'HTTP ' + http);
+  if (typeof code !== 'number' || !data || !('status' in data)) throw error('APIの応答形式を読み取れません。');
+  if (code !== 200 || !s) throw error('ポストを取得できませんでした。URLと公開状態をご確認ください。', 'FxTwitter code ' + code);
+  return normalize(s, id)
+}
+
+function clearResult() {
+  remote?.dispose();
+  remote = null;
+  post = null;
+  set($('result'))
+}
+
+function urlIssue(t, raw, retry = false) {
+  say('');
+  const m = $('urlMsg');
+  showError(m, t, raw);
+  if (retry) {
+    const b = btn('もう一度試す', 'history', () => retrieve(true), 'act');
+    b.id = 'retry';
+    b.disabled = api.until > Date.now();
+    m.append(wrap(b))
+  } else {
+    $('url').setAttribute('aria-invalid', 'true');
+    $('urlBox').classList.add('error');
+    $('url').focus()
+  }
+}
+
+function cleanHint() {
+  try {
+    const item = parseURL($('url').value);
+    $('cleanRow').hidden = !!request || item.url === $('url').value.trim();
+    $('cleanText').textContent = item.url;
+    $('cleanCopy').onclick = () => copy(item.url)
+  } catch {
+    $('cleanRow').hidden = true;
+    $('cleanText').textContent = '';
+    $('cleanCopy').onclick = null
+  }
+}
+
+function urlChange() {
+  cleanHint();
+  set($('urlMsg'));
+  $('urlBox').classList.remove('error');
+  $('url').removeAttribute('aria-invalid');
+  $('clearUrl').hidden = !$('url').value;
+  $('paste').hidden = !!$('url').value
+}
+
+function cancelFetch() {
+  if (request) {
+    const previous = request.before;
+    request.ctrl.abort();
+    request = null;
+    api.state = previous || '未確認';
+    apiInfo();
+    syncSubmit();
+    clearResult();
+    $('url').readOnly = false;
+    urlChange();
+    say('');
+    toast('ポストの取得をキャンセルしました。')
+  }
+}
+
+function newPost() {
+  cancelFetch();
+  clearResult();
+  $('url').value = '';
+  urlChange();
+  jump('home');
+  requestAnimationFrame(() => $('url').focus())
+}
+async function retrieve(force = false) {
+  if (request) return;
+  let item;
+  try {
+    item = parseURL($('url').value)
+  } catch (e) {
+    clearResult();
+    urlIssue(e.message);
+    return
+  }
+  if (api.until > Date.now()) {
+    urlIssue('APIの利用制限中です。' + new Date(api.until).toLocaleTimeString('ja-JP') + ' 以降に再試行してください。', null, true);
+    return
+  }
+  $('url').value = item.url;
+  urlChange();
+  clearResult();
+  const seen = cache.get(item.id);
+  if (!cfg.private && !force && seen && seen.exp > Date.now()) {
+    renderPost(seen.p);
+    toast('直近の取得結果を表示しています。');
+    return
+  }
+  if (!navigator.onLine) {
+    urlIssue('オフラインです。接続を確認してから再試行してください。', null, true);
+    return
+  }
+  const r = {
+    ctrl: new AbortController(),
+    time: performance.now(),
+    timeout: false
+  };
+  request = r;
+  const timer = setTimeout(() => {
+    r.timeout = true;
+    r.ctrl.abort()
+  }, 15000);
+  const oldState = api.state;
+  r.before = oldState;
+  api.state = '通信中';
+  apiInfo();
+  syncSubmit();
+  $('url').readOnly = true;
+  $('clearUrl').hidden = true;
+  const skeleton = el('div', 'card stack g4', el('div', 'shimmer short'), el('div', 'shimmer'), el('div',
+    'shimmer cover'));
+  skeleton.setAttribute('aria-busy', 'true');
+  set($('result'), skeleton);
+  say('ポストを取得しています。');
+  let http = 0,
+    received = false;
+  try {
+    const res = await fetch(apiBase + item.id, {
+      method: 'GET',
+      signal: r.ctrl.signal,
+      credentials: 'omit',
+      referrerPolicy: 'no-referrer',
+      cache: 'no-store',
+      redirect: 'error'
+    });
+    http = res.status;
+    let data;
+    try {
+      data = await res.json()
+    } catch (e) {
+      if (r.ctrl.signal.aborted) throw e
+    }
+    if (request !== r) return;
+    received = true;
+    api.ms = Math.round(performance.now() - r.time);
+    const p = interpret(data, http, item.id, res.headers.get('Retry-After'));
+    api.state = api.ms > 4000 ? '応答遅延' : '正常';
+    if (!cfg.private) {
+      if (cache.size >= 8) cache.delete(cache.keys().next().value);
+      cache.set(item.id, {
+        p,
+        exp: Date.now() + 90000
+      })
+    }
+    $('url').value = p.url;
+    cleanHint();
+    renderPost(p);
+    say('ポストを取得しました。添付は' + p.media.length + '件です。')
+  } catch (e) {
+    if (request !== r) return;
+    cache.delete(item.id);
+    clearResult();
+    api.state = api.until > Date.now() ? '利用制限中' : r.timeout ? '応答遅延' : received && [403, 404, 401, 451].includes(
+      http) ? '正常' : '通信エラー';
+    urlIssue(r.timeout ? '15秒以内に応答が完了しませんでした。再試行してください。' : userError(e,
+      '通信に失敗しました。ネットワーク、配信元のアクセス許可（CORS）、APIの状態をご確認ください。'), e.raw || (!e.user ? e.message : null), true)
+  } finally {
+    clearTimeout(timer);
+    if (request === r) {
+      request = null;
+      api.ms = Math.round(performance.now() - r.time);
+      api.http = http;
+      api.time = Date.now();
+      apiInfo();
+      syncSubmit();
+      $('url').readOnly = false;
+      $('clearUrl').hidden = false
+    }
+  }
+}
+
+function refetch(item) {
+  if (request) cancelFetch();
+  $('url').value = item.url;
+  urlChange();
+  jump('home');
+  retrieve(true)
+}
+$('urlForm').onsubmit = e => {
+  e.preventDefault();
+  if (request) cancelFetch();
+  else retrieve()
+};
+$('url').oninput = urlChange;
+$('clearUrl').onclick = () => {
+  $('url').value = '';
+  urlChange();
+  $('url').focus()
+};
+$('paste').onclick = async () => {
+  try {
+    const t = await navigator.clipboard.readText();
+    if (request) return;
+    $('url').value = t.trim();
+    urlChange();
+    $('url').focus();
+    if (!t.trim()) toast('クリップボードに文字がありません。')
+  } catch {
+    urlIssue('クリップボードを読み取れません。入力欄を長押しするか、手動で貼り付けてください。')
+  }
+};
+dropZone($('urlBox'), d => {
+  if (!request) {
+    $('url').value = (d.getData('text/plain') || d.getData('text/uri-list')).trim();
+    urlChange();
+    $('url').focus()
+  }
+});
+
+// Post viewer and selection
+function pic(url, alt = '', cls = '') {
+  const n = el('img', cls);
+  n.loading = 'lazy';
+  n.decoding = 'async';
+  n.alt = alt;
+  n.referrerPolicy = 'no-referrer';
+  n.onerror = () => {
+    n.hidden = true
+  };
+  n.src = url;
+  return n
+}
+
+function bodyText(t) {
+  const n = el('div', 'posttext');
+  n.dir = 'auto';
+  let prev = 0;
+  for (const m of t.matchAll(/https?:\/\/[^\s<>「」]+|[#＃][\p{L}\p{N}\p{M}_]+|@[a-zA-Z0-9_]{1,15}/gu)) {
+    let a = m[0],
+      u;
+    if (a.startsWith('http')) {
+      a = a.replace(/[.。！、,，)）]+$/u, '');
+      try {
+        const z = new URL(a);
+        if (!z.username && !z.password && /^https?:$/.test(z.protocol)) u = z.href
+      } catch {}
+    } else if (a[0] === '@') {
+      if (m.index && /\w/.test(t[m.index - 1])) continue;
+      u = 'https://x.com/' + a.slice(1)
+    } else u = 'https://x.com/hashtag/' + encodeURIComponent(a.slice(1));
+    if (u) {
+      n.append(t.slice(prev, m.index), link(a, u, '', null));
+      prev = m.index + a.length
+    }
+  }
+  n.append(t.slice(prev));
+  return n
+}
+
+function original(p) {
+  return label(link('元のポストを開く', p.url, 'button small', 'external'), '元のポストを開く')
+}
+
+function copyMenu(p) {
+  const actions = [
+    ['本文のみ', p.text],
+    ['投稿者名付き', join(p.name, p.user && '@' + p.user) + '\n' + p.text],
+    ['投稿URL付き', p.text + '\n' + p.url],
+    ['投稿日時付き', p.date && p.text + '\n' + dateText(p.date)]
+  ];
+  const d = modal('本文をコピー', actions.filter(x => x[1]).map(([k, v]) => btn(k, 'copy', () => {
+    d.close();
+    copy(v)
+  })))
+}
+
+function authorRow(p, small = false) {
+  const names = stack(row(el('strong', '', p.name || p.user), p.verified && badge()), p.user && span('@' + p.user,
+    'muted aux'));
+  names.className = 'grow';
+  const open = label(link('', p.url, 'round', 'external'), '元のポストを開く');
+  const r = row(p.avatar && pic(p.avatar, '', 'avatar'), names, open);
+  if (!small) r.append(round('その他の操作', 'more', () => {
+    const d = modal('ポストの操作', [original(p), btn('URLをコピー', 'link', () => {
+        d.close();
+        copy(p.url)
+      }), btn('投稿情報を再取得', 'history', () => {
+        d.close();
+        refetch(p)
+      }), p.stats.length ? stack(...p.stats.map(([, l, n]) => el('div', 'between', l, span(fmt(n),
+      'bold')))) : info('反応数のデータはありません。')
+    ])
+  }));
+  return r
+}
+
+function mediaGrid(p, quote = false) {
+  const a = p.media;
+  if (!a.length) return null;
+  const g = el('div', 'mediaGrid ' + (a.length === 1 ? 'one' : a.length === 3 ? 'three' : ''));
+  if (a.length > 4) g.style.aspectRatio = 'auto';
+  a.forEach((m, i) => {
+    const t = label(el('button', 'tile'), kinds[m.kind] + (i + 1) + (m.alt ? '　' + m.alt : '') + (m.photo ? 'を拡大' :
+      'をプレビュー'));
+    if (m.thumb) {
+      const im = pic(m.thumb, m.alt || kinds[m.kind]);
+      im.onerror = () => im.replaceWith(span('プレビューを読み込めません', 'aux'));
+      t.append(im)
+    } else t.append(span('プレビュー', 'aux'));
+    if (!m.photo) t.append(el('span', 'play middle', icon('play', 28)));
+    if (m.gif || m.duration) t.append(span(m.gif ? 'GIF' : clock(m.duration, false), 'tag'));
+    t.onclick = () => {
+      if (m.photo) {
+        const im = pic(m.thumb, m.alt || '添付画像');
+        im.loading = 'eager';
+        im.onerror = () => im.replaceWith(info('画像を読み込めません。'));
+        modal('画像 ' + (i + 1) + ' / ' + a.length, [im], 'viewer')
+      } else if (!quote && m.formats.length && !m.blocked) {
+        remote.select(i);
+        remote.play()
+      } else if (quote && m.formats.length && !m.blocked) {
+        const v = el('video', 'player');
+        v.controls = true;
+        v.playsInline = true;
+        v.loop = m.gif;
+        v.src = m.formats[0].url;
+        modal('引用ポストの動画', [v]);
+        v.play().catch(() => {})
+      } else modal('プレビューできません', [info('このメディアは元のポストでご確認ください。'), original(p)])
+    };
+    g.append(t)
+  });
+  return g
+}
+
+function postCard(p, quote = false) {
+  const n = el(quote ? 'div' : 'article', (quote ? 'quote' : 'card pop') + ' post stack g4', authorRow(p, quote), p
+    .text && bodyText(p.text));
+  if (!p.sensitive) n.append(...[mediaGrid(p, quote)].filter(Boolean));
+  else n.append(info('センシティブな添付は元のポストでご確認ください。'));
+  if (p.quote) n.append(postCard(p.quote, true));
+  if (p.date) n.append(el('div', 'muted aux', dateText(p.date)));
+  if (!quote && p.stats.length) {
+    const stats = el('div', 'between stats');
+    for (const [ic, l, v] of p.stats) {
+      const item = label(el('span', 'stat', icon(ic, 20), compact(v)), l + ' ' + fmt(v));
+      item.setAttribute('role', 'img');
+      stats.append(item)
+    }
+    n.append(stats)
+  }
+  return n
+}
+async function permit(p) {
+  if (!p) return true;
+  if (p.blocked) {
+    toast('保存が制限されているポストです。');
+    return false
+  }
+  if (p.allowed) return true;
+  const ok = await new Promise(resolve => {
+    const d = modal('保存前の確認', [el('p', '', 'ご自身の投稿、または保存と利用の許可があり、Xでダウンロードが禁止されていない投稿ですか？'), info(
+      'APIだけでは保存設定をすべて判定できません。判断できない場合は保存をお控えください。'), original(p), el('div', 'actions', btn('キャンセル', null,
+    () => d.close()), btn('許可を確認しました', 'check', () => d.close('ok'), 'btn primary'))]);
+    d.addEventListener('close', () => resolve(d.returnValue === 'ok'), {
+      once: true
+    })
+  });
+  if (post !== p) return false;
+  p.allowed = ok;
+  return ok
+}
+
+function direct(p, u) {
+  const a = link('配信元で開く', u, 'button small');
+  a.onclick = async e => {
+    if (p.allowed) return;
+    e.preventDefault();
+    if (await permit(p)) {
+      modal('ブラウザで保存', [info('開いた先でブラウザの保存操作を行ってください。'), link('メディアを開く', u, 'button primary')])
+    }
+  };
+  return a
+}
+
+function renderPost(p) {
+  post = p;
+  const card = postCard(p),
+    a = el('div', 'actions'),
+    holder = el('section', 'stack g4');
+  if (!p.blocked) a.append(btn('投稿を画像化', 'image', () => exportPanel(p), 'btn small'));
+  if (p.text) a.append(btn('本文をコピー', 'copy', () => copyMenu(p), 'btn small'));
+  a.append(btn('URLをコピー', 'link', () => copy(p.url), 'btn small'));
+  if (!cfg.private) a.append(favButton(p));
+  card.append(a);
+  set($('result'), card, holder);
+  if (p.sensitive) {
+    set(holder, info('この投稿のメディアは元のポストでご確認ください。'), original(p));
+    return
+  }
+  if (!p.media.length) {
+    set(holder, el('div', 'card', info(p.missing ? 'この添付は直接保存に対応していません。' : 'このポストには動画や画像がありません。')));
+    return
+  }
+  if (p.missing) card.append(info('外部サイトなど、一部の添付は対象外です。'));
+  const picks = el('div', 'grid'),
+    editor = el('div', 'stack g4');
+  holder.append(el('h2', '', p.media.length > 1 ? '保存するメディアを選択' : '保存オプション'), picks, editor);
+  picks.hidden = p.media.length < 2;
+  let ed = null,
+    idx = -1;
+  const buttons = p.media.map((m, i) => {
+    const f = m.formats[0],
+      b = el('button', 'pick', m.thumb ? pic(m.thumb, '', 'thumb') : icon('film'), el('div', 'grow', el('div',
+        'aux', pad(i + 1) + '　' + kinds[m.kind]), el('small', '', join(dims(f), m.duration && clock(m.duration,
+        false)))));
+    const mark = icon('check', 20);
+    mark.dataset.mark = '';
+    b.append(mark);
+    b.onclick = () => choose(i);
+    picks.append(b);
+    return b
+  });
+
+  function choose(i) {
+    if (i === idx) return;
+    ed?.dispose();
+    ed = null;
+    idx = i;
+    buttons.forEach((b, j) => {
+      b.setAttribute('aria-pressed', String(i === j));
+      b.lastElementChild.style.visibility = i === j ? 'visible' : 'hidden'
+    });
+    const m = p.media[i];
+    if (m.blocked || !m.formats.length) {
+      set(editor, el('div', 'card stack g3', info(m.blocked ? 'このメディアは保存が制限されています。' : m.hls ?
+        '配信形式はHLSのみです。直接保存できる動画がありません。' : '利用できる直接リンクが見つかりません。'), original(p)));
+      return
+    }
+    ed = createEditor(editor, m, p, i)
+  }
+  remote = {
+    select: choose,
+    play() {
+      ed?.play()
+    },
+    dispose() {
+      ed?.dispose()
+    },
+    get editor() {
+      return ed
+    },
+    get index() {
+      return idx
+    }
+  };
+  choose(Math.max(0, p.media.findIndex(m => m.formats.length && !m.blocked)))
+}
+
+// Download, file naming, output and lifetime
+const MIME = {
+  mp4: 'video/mp4',
+  m4v: 'video/mp4',
+  webm: 'video/webm',
+  mov: 'video/quicktime',
+  mkv: 'video/x-matroska',
+  gif: 'image/gif',
+  jpg: 'image/jpeg',
+  jpeg: 'image/jpeg',
+  png: 'image/png',
+  webp: 'image/webp',
+  avif: 'image/avif',
+  mp3: 'audio/mpeg',
+  m4a: 'audio/mp4',
+  aac: 'audio/aac',
+  wav: 'audio/wav',
+  ogg: 'audio/ogg',
+  flac: 'audio/flac',
+  avi: 'video/x-msvideo',
+  opus: 'audio/ogg'
+};
+const extPattern = /(\.(mp4|m4v|webm|mov|mkv|gif|jpeg|jpg|png|webp|avif|mp3|m4a|aac|wav|ogg|flac|avi|opus))+$/i;
+
+function filename(c, template = cfg.template) {
+  const p = c.p,
+    d = p?.date ? new Date(p.date) : null,
+    ext = c.ext,
+    sz = c.f;
+  const vals = {
+    username: p?.user || c.localName || '',
+    displayname: p?.name || '',
+    postid: p?.id || '',
+    index: pad((c.i || 0) + 1),
+    width: sz?.w || '',
+    height: sz?.h || '',
+    resolution: res(sz),
+    type: c.type,
+    date: d ? d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) : '',
+    time: d ? pad(d.getHours()) + '-' + pad(d.getMinutes()) + '-' + pad(d.getSeconds()) : ''
+  };
+  let s = template.slice(0, 400).replace(/\{(\w+)\}/g, (_, k) => Object.hasOwn(vals, k) ? vals[k] : '').normalize('NFC')
+    .replace(/[\u0000-\u001f\u007f-\u009f\\/:*?"<>|\u202a-\u202e\u2066-\u2069]/g, '').replace(/_+/g, '_').trim()
+    .replace(extPattern, '').replace(/^[. _]+|[. _]+$/g, '');
+  if (/^(con|nul|aux|prn|com\d|lpt\d)(\.|$)/i.test(s)) s = '_' + s;
+  s = Array.from(s).slice(0, 140).join('');
+  while (new Blob([s]).size > 212) s = Array.from(s).slice(0, -1).join('');
+  return (s.replace(extPattern, '').trim() || 'media') + '.' + ext
+}
+
+function canvas(w, h) {
+  if (!w || !h || w > 16384 || h > 16384 || w * h > 32000000) throw error('画像が大きすぎます。倍率を下げるか、表示項目を減らしてください。');
+  const c = el('canvas');
+  c.width = w;
+  c.height = h;
+  if (!c.getContext('2d')) throw error('この端末では画像用のメモリを確保できません。');
+  return c
+}
+
+function canvasOut(c, ext, q = 92) {
+  return new Promise((resolve, reject) => {
+    c.toBlob(b => {
+      c.width = 1;
+      c.height = 1;
+      if (!b || b.type !== MIME[ext]) reject(error('このサイズまたは画像形式では書き出せません。PNGまたは低い解像度をお試しください。'));
+      else resolve(b)
+    }, MIME[ext], q / 100)
+  })
+}
+const canImage = k => {
+  try {
+    return canvas(1, 1).toDataURL(MIME[k]).startsWith('data:' + MIME[k])
+  } catch {
+    return false
+  }
+};
+const imageTypes = ['jpg', 'png', 'webp'].map(k => [k, k === 'jpg' ? 'JPEG' : k === 'webp' ? 'WebP' : 'PNG', !canImage(
+  k)]);
+async function bitmap(blob) {
+  if (window.createImageBitmap) try {
+    return await createImageBitmap(blob)
+  } catch {}
+  const u = obj(blob),
+    img = new Image();
+  try {
+    img.src = u;
+    await img.decode();
+    return img
+  } finally {
+    revoke(u)
+  }
+}
+async function imageConvert(blob, ext, q) {
+  const b = await bitmap(blob);
+  try {
+    const c = canvas(b.width, b.height),
+      g = c.getContext('2d');
+    if (ext === 'jpg') {
+      g.fillStyle = 'white';
+      g.fillRect(0, 0, c.width, c.height)
+    }
+    g.drawImage(b, 0, 0);
+    return await canvasOut(c, ext, q)
+  } finally {
+    b.close?.()
+  }
+}
+async function fetchMedia(u, signal, onProgress) {
+  guard(signal);
+  const video = !!safeAsset(u, true);
+  if (!(video || safeAsset(u))) throw error('許可されていない配信元です。');
+  let r;
+  try {
+    r = await fetch(u, {
+      signal,
+      credentials: 'omit',
+      referrerPolicy: 'no-referrer',
+      redirect: 'error',
+      cache: cfg.private ? 'no-store' : 'default'
+    })
+  } catch (e) {
+    guard(signal);
+    throw error(navigator.onLine ? 'ブラウザが直接取得できませんでした。配信元の制限（CORS）や通信状況が影響している可能性があります。' : 'オフラインです。接続後に再試行してください。', e
+      .message)
+  }
+  if (!r.ok || !safeAsset(r.url || u, video)) throw error('ファイルを取得できません。リンクの期限や公開状態をご確認ください。', 'HTTP ' + r.status);
+  const type = (r.headers.get('Content-Type') || '').split(';')[0].toLowerCase();
+  if (type && !type.startsWith(video ? 'video/' : 'image/') && type !== 'application/octet-stream') throw error(
+    '配信元からメディア以外のデータが返されました。', type);
+  const total = positive(Number(r.headers.get('Content-Length'))),
+    start = performance.now();
+  const limit = (navigator.deviceMemory && navigator.deviceMemory < 4 ? 256 : 768) * 1024 * 1024;
+  const tooBig = () => error('端末のメモリを保護するため、直接取得を中止しました。配信元を開くか、低い画質を選んでください。');
+  if (total > limit) {
+    r.body?.cancel().catch(() => {});
+    throw tooBig()
+  }
+  let blob;
+  if (r.body?.getReader) {
+    const reader = r.body.getReader(),
+      chunks = [];
+    let received = 0,
+      last = -Infinity;
+    try {
+      while (true) {
+        const {
+          done,
+          value
+        } = await reader.read();
+        guard(signal);
+        if (done) break;
+        chunks.push(value);
+        received += value.byteLength;
+        if (received > limit) throw tooBig();
+        const t = performance.now();
+        if (t - last > 150 || received === total) {
+          onProgress?.(received, total, (t - start) / 1000);
+          last = t
+        }
+      }
+    } catch (e) {
+      await reader.cancel().catch(() => {});
+      throw e
+    } finally {
+      reader.releaseLock()
+    }
+    blob = new Blob(chunks, {
+      type
+    });
+    chunks.length = 0
+  } else blob = await r.blob();
+  if (!blob.size) throw error('ファイルが空でした。別の画質か再取得をお試しください。');
+  const a = new Uint8Array(await blob.slice(0, 32).arrayBuffer()),
+    s = String.fromCharCode(...a);
+  const actual = s.slice(4, 8) === 'ftyp' ? (video ? 'mp4' : s.includes('avif') ? 'avif' : '') : a[0] === 26 && a[
+    1] === 69 ? 'webm' : a[0] === 255 && a[1] === 216 ? 'jpg' : s.startsWith('\x89PNG') ? 'png' : s.startsWith(
+    'GIF8') ? 'gif' : s.startsWith('RIFF') && s.slice(8, 12) === 'WEBP' ? 'webp' : '';
+  if (!actual || video !== ['mp4', 'webm'].includes(actual)) throw error('想定したメディア形式を確認できません。配信元または別の画質を確認してください。');
+  guard(signal);
+  return blob.type === MIME[actual] ? blob : blob.slice(0, blob.size, MIME[actual])
+}
+let job = null,
+  readyFile = null,
+  recordEpoch = 0;
+
+function topJob() {
+  requestAnimationFrame(() => {
+    $('job').scrollIntoView({
+      block: 'start',
+      behavior: 'instant'
+    })
+  })
+}
+
+function releaseOutput() {
+  if (readyFile) {
+    revoke(readyFile.url);
+    readyFile.blob = null;
+    readyFile = null
+  }
+  set($('job'))
+}
+
+function cancelJob(quiet = false) {
+  if (!job) return;
+  const j = job;
+  job = null;
+  j.ctrl.abort();
+  say('');
+  releaseOutput();
+  if (!quiet) toast('処理をキャンセルしました。')
+}
+
+function progressJob(c) {
+  const ctrl = new AbortController(),
+    message = el('h3', ''),
+    meta = info(''),
+    name = el('small', '', filename(c)),
+    progress = el('progress', 'meter');
+  progress.max = 1;
+  label(progress, '処理の進捗');
+  const ui = el('div', 'card stack g3', row(c.thumb && pic(c.thumb, '', 'thumb'), el('div', 'grow', message, name),
+    round('処理をキャンセル', 'clear', () => cancelJob())), progress, el('div', 'between', meta, btn('キャンセル', null, () =>
+    cancelJob(), 'act bad')));
+  set($('job'), ui);
+  topJob();
+  const j = {
+    ctrl,
+    signal: ctrl.signal,
+    c,
+    step(t, f = null, sub = '') {
+      if (job !== j) return;
+      if (message.textContent !== t) {
+        say(t);
+        message.textContent = t
+      }
+      if (f !== null && Number.isFinite(f) && f >= 0 && f <= 1) progress.value = f;
+      else progress.removeAttribute('value');
+      meta.textContent = sub
+    },
+    transfer(n, t, s) {
+      const speed = s > .4 ? n / s : 0,
+        left = t && speed ? (t - n) / speed : 0;
+      this.step('メディアを受信中', t && n <= t ? n / t : null, join(t && n <= t ? Math.floor(n / t * 100) + '%' : '', bytes(
+        n) + (t ? ' / ' + bytes(t) : ''), speed ? bytes(speed) + '/秒' : '', left > 1 ? '残り約' + clock(left,
+        false) : ''))
+    }
+  };
+  return j
+}
+async function run(c, fn) {
+  if (job) {
+    topJob();
+    toast('他の処理が進行中です。');
+    return
+  }
+  releaseOutput();
+  c.log = cfg.history && !cfg.private;
+  c.epoch = recordEpoch;
+  const j = progressJob(c);
+  job = j;
+  j.step('ファイルを準備中');
+  try {
+    const b = await fn(j);
+    guard(j.signal);
+    if (!b?.size) throw error('保存できるデータがありません。');
+    const out = {
+      blob: b,
+      url: obj(b),
+      c,
+      name: filename(c),
+      id: uid()
+    };
+    job = null;
+    readyFile = out;
+    const txt = info('端末への保存はまだ完了していません。'),
+      save = btn('端末に保存', 'download', () => saveOutput(out, txt, save, true), 'btn primary');
+    const choose = window.isSecureContext && typeof window.showSaveFilePicker === 'function' && window.top === window
+      .self ? btn('保存先を選択', 'folder', () => saveOutput(out, txt, save), 'btn small') : null;
+    const again = btn(c.p ? '別のポストを取得' : '別のファイルを選択', 'plus', () => {
+      releaseOutput();
+      if (c.p) newPost();
+      else {
+        jump('convert');
+        $('pickFile').click()
+      }
+    }, 'btn small');
+    set($('job'), el('section', 'card stack g3 pop', row(c.thumb && pic(c.thumb, '', 'thumb'), el('div', 'grow', el(
+      'h3', 'ok', '保存の準備ができました'), span(out.name, 'aux'), info(join(c.ext.toUpperCase(), bytes(b.size), dims(
+      c.f)))), round('出力を閉じる', 'clear', releaseOutput)), el('div', 'actions', save, choose, again), txt));
+    say('保存の準備ができました。');
+    topJob();
+    if (!cfg.confirm) saveOutput(out, txt, save, true)
+  } catch (e) {
+    if (job !== j || j.signal.aborted) return;
+    job = null;
+    const m = el('div', 'stack g2');
+    showError(m, userError(e, '処理に失敗しました。形式やファイルを確認してください。'), e.raw || (!e.user ? e.message : null));
+    const failure = el('div', 'card stack g3', el('div', 'between', el('h3', '', '処理できませんでした'), round('閉じる', 'clear',
+      releaseOutput)), m);
+    if (c.source && c.p) failure.append(info('許可がある場合は配信元を開いて、ブラウザの保存操作をお使いください。変換は保存後に「変換」から行えます。'), direct(c.p, c
+      .source));
+    set($('job'), failure);
+    say(m.textContent);
+    topJob()
+  }
+}
+async function saveOutput(o, n, b, automatic = false) {
+  if (!o.blob || b.disabled) return;
+  b.disabled = true;
+  let state = '保存を要求';
+  try {
+    let useLink = true;
+    if (!automatic && window.isSecureContext && typeof showSaveFilePicker === 'function' && window.top === window
+      .self) {
+      try {
+        const h = await window.showSaveFilePicker({
+          suggestedName: o.name
+        });
+        const stream = await h.createWritable();
+        try {
+          await stream.write(o.blob);
+          await stream.close()
+        } catch (e) {
+          await stream.abort().catch(() => {});
+          throw e
+        }
+        useLink = false;
+        state = '書き込み完了';
+        n.textContent = '選択したファイルへの書き込みが完了しました。'
+      } catch (e) {
+        if (e.name === 'AbortError') throw e;
+        if (!['SecurityError', 'NotAllowedError', 'TypeError', 'NotSupportedError'].includes(e.name)) throw e
+      }
+    }
+    if (useLink) {
+      const a = link('', o.url, '', null);
+      a.download = o.name;
+      document.body.append(a);
+      a.click();
+      a.remove();
+      n.textContent = 'ブラウザに保存を要求しました。完了はダウンロード一覧や「ファイル」で確認してください。始まらない場合はもう一度ボタンを押してください。'
+    }
+    say(n.textContent);
+    record(o, state)
+  } catch (e) {
+    n.textContent = e.name === 'AbortError' ? '保存をキャンセルしました。' : '書き込めませんでした。端末の空き容量と保存先をご確認ください。'
+  } finally {
+    b.disabled = false
+  }
+}
+
+// Inline, single-threaded FFmpeg worker. The input is mounted read-only via WORKERFS.
+const coreBase = 'https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/umd/ffmpeg-core.';
+const coreIntegrity = ['sha256-smarW5UlVYgd1jEGY5hplKGCrLK3/yXPEKJfejesKyE=',
+  'sha256-n1eUelvVMNjwDFs/LLKjSS+qfl2CMxU0LWqGVtCmt7c='
+];
+const hasCore = typeof Worker !== 'undefined' && typeof WebAssembly !== 'undefined' && typeof URL.createObjectURL ===
+  'function';
+let coreFiles = null;
+async function loadCore(j) {
+  if (!hasCore) throw error('このブラウザではWebAssemblyまたはWorkerを利用できません。');
+  if (coreFiles) return coreFiles;
+  j.step('変換エンジンを読み込み中', null, 'FFmpeg.wasm · 約31 MB');
+  const ac = new AbortController(),
+    off = listen(j.signal, 'abort', () => ac.abort()),
+    timer = setTimeout(() => ac.abort(), 90000);
+  try {
+    const files = await Promise.all(['js', 'wasm'].map(async (ext, i) => {
+      const r = await fetch(coreBase + ext, {
+        integrity: coreIntegrity[i],
+        credentials: 'omit',
+        referrerPolicy: 'no-referrer',
+        signal: ac.signal
+      });
+      if (!r.ok) throw Error('HTTP ' + r.status);
+      return new Blob([await r.blob()], {
+        type: i ? 'application/wasm' : 'text/javascript'
+      })
+    }));
+    guard(j.signal);
+    coreFiles = files;
+    return files
+  } catch (e) {
+    guard(j.signal);
+    throw error('FFmpeg.wasmを読み込めません。通信環境とCDNの利用可否をご確認ください。オリジナル保存は変換不要です。', e.message)
+  } finally {
+    clearTimeout(timer);
+    off();
+    ac.abort()
+  }
+}
+
+function workerMain() {
+  let ff, fs, logs = [],
+    mounted = false,
+    ready = false;
+
+  function clean() {
+    if (!fs) return;
+    try {
+      if (mounted) fs.unmount('/in');
+      else fs.unlink('/input')
+    } catch {}
+    for (const f of ['meta.json', 'output']) try {
+      fs.unlink('/' + f)
+    } catch {}
+  }
+  self.onmessage = async ({
+    data
+  }) => {
+    try {
+      if (data.init) {
+        importScripts(data.core);
+        ff = await self.createFFmpegCore({
+          mainScriptUrlOrBlob: data.core + '#' + btoa(JSON.stringify({
+            wasmURL: data.wasm
+          }))
+        });
+        fs = ff.FS;
+        ff.setLogger(({
+          message
+        }) => {
+          logs.push(message);
+          if (logs.length > 18) logs.shift()
+        });
+        ff.setProgress(({
+          time
+        }) => {
+          if (Number.isFinite(time) && time >= 0) postMessage({
+            time: time / 1e6
+          })
+        });
+        const file = data.blob;
+        if (fs.filesystems.WORKERFS && typeof FileReaderSync !== 'undefined') {
+          fs.mkdir('/in');
+          fs.mount(fs.filesystems.WORKERFS, {
+            blobs: [{
+              name: 'source',
+              data: file
+            }]
+          }, '/in');
+          mounted = true
+        } else fs.writeFile('/input', new Uint8Array(await file.arrayBuffer()), {
+          canOwn: true
+        });
+        const path = mounted ? '/in/source' : '/input';
+        ff.ffprobe('-v', 'error', '-protocol_whitelist', 'file', '-show_entries',
+          'format=duration,format_name:stream=index,codec_type,codec_name,width,height,avg_frame_rate,bit_rate,duration:stream_disposition=attached_pic:stream_side_data=rotation',
+          '-of', 'json', path, '-o', '/meta.json');
+        ff.reset();
+        const dataJSON = JSON.parse(fs.readFile('/meta.json', {
+          encoding: 'utf8'
+        }));
+        fs.unlink('/meta.json');
+        ready = true;
+        postMessage({
+          probe: dataJSON,
+          path
+        });
+        return
+      }
+      logs = [];
+      const result = ff.exec(...data.args, '/output');
+      ff.reset();
+      if (result !== 0) throw Error('FFmpeg exit ' + result);
+      const a = fs.readFile('/output');
+      if (!a.length) throw Error('Empty output');
+      clean();
+      postMessage({
+        bytes: a
+      }, [a.buffer])
+    } catch (e) {
+      clean();
+      postMessage({
+        fail: [String(e), ...logs].join('\n'),
+        ready
+      })
+    }
+  }
+}
+const audioEnc = {
+  mp3: 'libmp3lame',
+  m4a: 'aac',
+  aac: 'aac',
+  wav: 'pcm_s16le',
+  flac: 'flac',
+  ogg: 'libopus'
+};
+const mux = {
+  mp3: 'mp3',
+  m4a: 'ipod',
+  aac: 'adts',
+  wav: 'wav',
+  flac: 'flac',
+  ogg: 'ogg',
+  mp4: 'mp4',
+  mov: 'mov',
+  webm: 'webm',
+  mkv: 'matroska',
+  gif: 'gif',
+  png: 'image2'
+};
+
+function readProbe(data) {
+  const v = data.streams?.find(s => s.codec_type === 'video' && !s.disposition?.attached_pic),
+    a = data.streams?.find(s => s.codec_type === 'audio');
+  const [num, den] = (v?.avg_frame_rate || '0/1').split('/').map(Number), rot = Math.abs(v?.side_data_list?.[0]
+    ?.rotation || 0) % 180 === 90;
+  return {
+    v: v?.codec_name,
+    a: a?.codec_name,
+    vi: v?.index,
+    ai: a?.index,
+    w: (rot ? v?.height : v?.width) || 0,
+    h: (rot ? v?.width : v?.height) || 0,
+    rate: Number(v?.bit_rate) || 0,
+    fps: den ? num / den : 0,
+    duration: Number(v?.duration) || Number(data.format?.duration) || Number(a?.duration) || 0
+  }
+}
+
+function scaled(w, h, max, gif = false) {
+  if (!w || !h) return {
+    w: 0,
+    h: 0
+  };
+  const ratio = max ? Math.min(1, max / (gif ? Math.max(w, h) : Math.min(w, h))) : 1;
+  return {
+    w: Math.max(2, Math.floor((w * ratio + 1e-5) / 2) * 2),
+    h: Math.max(2, Math.floor((h * ratio + 1e-5) / 2) * 2)
+  }
+}
+
+function codecArgs(o, m, path) {
+  const ext = o.ext,
+    audio = o.mode === 'audio',
+    gif = ext === 'gif',
+    frame = o.mode === 'frame',
+    web = ext === 'webm',
+    trim = o.trim,
+    fast = o.fast && trim,
+    seek = frame ? o.at : trim ? o.start : 0;
+  if (audio && !m.a) throw error('音声トラックがありません。このファイルから音声を抽出できません。');
+  if (!audio && !m.v) throw error('このファイルには映像トラックがありません。');
+  if (trim && (!Number.isFinite(o.start) || !(o.end > o.start) || o.start < 0 || m.duration && o.end > m.duration +
+    .25)) throw error('トリミング範囲を確認してください。');
+  const args = ['-hide_banner', '-v', 'error', '-protocol_whitelist', 'file'];
+  if (seek > 0) args.push('-ss', String(seek));
+  args.push('-i', path);
+  if (trim && !frame) args.push('-t', (o.end - o.start).toFixed(3));
+  args.push('-map_metadata', '-1', '-map_chapters', '-1', '-sn', '-dn', '-threads', '1');
+  if (frame) return [...args, '-map', '0:' + m.vi, '-frames:v', '1', '-an', '-c:v', 'png', '-f', 'image2', '-update',
+    '1'
+  ];
+  if (audio) {
+    args.push('-map', '0:' + m.ai, '-vn');
+    const match = {
+      mp3: 'mp3',
+      m4a: 'aac',
+      aac: 'aac',
+      flac: 'flac',
+      wav: 'pcm_s16le',
+      ogg: 'opus'
+    } [ext] === m.a;
+    if (fast && match) args.push('-c:a', 'copy');
+    else {
+      if (fast) throw error('この形式では高速カットを使えません。精密カットに切り替えてください。');
+      args.push('-c:a', audioEnc[ext]);
+      if (!['flac', 'wav'].includes(ext)) args.push('-b:a', o.bitrate + 'k');
+      if (o.sample !== 'orig' && ext !== 'ogg') args.push('-ar', o.sample);
+      if (o.ch !== 'orig') args.push('-ac', o.ch);
+      if (ext === 'ogg') args.push('-ar', '48000')
+    }
+  } else {
+    const size = scaled(m.w, m.h, Number(gif ? o.gifSize : o.size) || 0, gif);
+    args.push('-map', '0:' + m.vi);
+    if (gif) {
+      if ((trim ? o.end - o.start : m.duration) * o.gifFps * size.w * size.h > 350000000) throw error(
+        'GIFの処理量が大きいため、長さ、サイズ、またはフレームレートを下げてください。');
+      args.push('-an', '-vf', 'fps=' + o.gifFps + ',scale=' + size.w + ':' + size.h +
+        ':flags=lanczos,split[a][b];[a]palettegen=stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=4',
+        '-loop', '0')
+    } else {
+      const canV = web ? ['vp8', 'vp9', 'av1'].includes(m.v) : ext === 'mkv' ? ['h264', 'hevc', 'vp9', 'av1', 'vp8',
+        'mpeg4'
+      ].includes(m.v) : ['h264', 'hevc'].includes(m.v);
+      const canA = web ? ['opus', 'vorbis'].includes(m.a) : ext === 'mkv' ? ['aac', 'mp3', 'flac', 'opus', 'vorbis',
+        'ac3', 'pcm_s16le'
+      ].includes(m.a) : ['aac', 'mp3'].includes(m.a);
+      if (fast && (!canV || m.a && !canA)) throw error('元のコーデックでは高速カットを使えません。精密カットを選んでください。');
+      const keep = canV && (!trim || fast) && !o.force && o.size === 'orig' && o.fps === 'orig';
+      if (keep) args.push('-c:v', 'copy');
+      else {
+        const crf = (web ? {
+          best: 10,
+          high: 18,
+          normal: 27,
+          small: 38
+        } : {
+          best: 16,
+          high: 20,
+          normal: 24,
+          small: 30
+        })[o.vq];
+        args.push('-c:v', web ? 'libvpx' : 'libx264', '-pix_fmt', 'yuv420p', '-crf', String(crf));
+        if (web) {
+          // VP8 in this single-thread core is reliable with a positive target bitrate.
+          const factor = {
+            best: .24,
+            high: .16,
+            normal: .10,
+            small: .055
+          } [o.vq];
+          const kbps = Math.max(180, Math.round(size.w * size.h * (Number(o.fps) || m.fps || 30) * factor / 1000));
+          args.push('-b:v', kbps + 'k', '-deadline', 'realtime', '-cpu-used', '6', '-auto-alt-ref', '0')
+        } else args.push('-preset', 'veryfast');
+        if (size.w && size.h) args.push('-vf', 'scale=' + size.w + ':' + size.h + ':flags=lanczos,setsar=1');
+        if (o.fps !== 'orig') args.push('-r', o.fps)
+      }
+      if (m.a) {
+        args.push('-map', '0:' + m.ai);
+        if (canA && (!trim || fast)) args.push('-c:a', 'copy');
+        else args.push('-c:a', web ? 'libopus' : 'aac', '-b:a', '160k')
+      }
+      if (['mp4', 'mov'].includes(ext)) args.push('-movflags', '+faststart')
+    }
+  }
+  if (fast) args.push('-avoid_negative_ts', 'make_zero');
+  args.push('-f', mux[ext]);
+  return args
+}
+async function transcode(blob, o, j, notify) {
+  guard(j.signal);
+  if (blob.size > 1024 * 1024 * 1024) throw error('変換できる入力サイズの上限は1 GBです。短いファイルを選んでください。');
+  const [js, wasm] = await loadCore(j);
+  guard(j.signal);
+  const urls = [obj(js), obj(wasm), obj(new Blob(['(' + workerMain.toString() + ')()'], {
+    type: 'text/javascript'
+  }))];
+  let w, off;
+  try {
+    j.step('ファイルの形式を確認中');
+    w = new Worker(urls[2]);
+    return await new Promise((resolve, reject) => {
+      off = listen(j.signal, 'abort', () => reject(abort()));
+      w.onerror = e => reject(error('変換エンジンが停止しました。メモリとブラウザの対応状況をご確認ください。', e.message));
+      w.onmessage = ({
+        data: d
+      }) => {
+        try {
+          guard(j.signal);
+          if (d.fail) throw error(/memory|bounds/i.test(d.fail) ? '変換用のメモリが不足しています。解像度を下げてください。' : d.ready ?
+            '変換に失敗しました。入力コーデックや出力設定をご確認ください。' : 'ファイルを解析できません。未対応の形式か、エンジンの読み込みに問題があります。', d.fail);
+          if (d.probe) {
+            const meta = readProbe(d.probe);
+            notify?.(meta);
+            if (o.probeOnly) {
+              resolve(meta);
+              return
+            }
+            const args = codecArgs(o, meta, d.path);
+            j.step('変換中');
+            w.postMessage({
+              args
+            });
+            return
+          }
+          if (d.bytes) {
+            resolve(new Blob([d.bytes], {
+              type: MIME[o.ext]
+            }));
+            return
+          }
+          if (d.time > 0 && d.time < 864000) j.step('変換中', null, '処理した時間 ' + clock(d.time))
+        } catch (e) {
+          reject(e)
+        }
+      };
+      w.postMessage({
+        init: true,
+        core: urls[0],
+        wasm: urls[1],
+        blob
+      })
+    })
+  } finally {
+    off?.();
+    w?.terminate();
+    urls.forEach(revoke)
+  }
+}
+
+// A shared timeline for local and remote audio/video
+function atEvent(n, type, ms = 8000) {
+  return new Promise((resolve, reject) => {
+    const finish = ok => {
+      clearTimeout(timer);
+      n.removeEventListener(type, good);
+      n.removeEventListener('error', bad);
+      if (ok) resolve();
+      else reject(error('プレビューを読み込めません。'))
+    };
+    const timer = setTimeout(() => finish(false), ms),
+      good = () => finish(true),
+      bad = () => finish(false);
+    n.addEventListener(type, good);
+    n.addEventListener('error', bad)
+  })
+}
+async function seek(v, t) {
+  if (Math.abs(v.currentTime - t) < .0005 && v.readyState >= 2) return;
+  const done = atEvent(v, 'seeked');
+  v.currentTime = Math.min(Math.max(0, t), Math.max(0, (v.duration || 0) - .001));
+  await done
+}
+
+function timeline(v, m, update) {
+  const box = el('div', 'stack g3 times'),
+    body = el('div', 'stack g3'),
+    checkOn = input('checkbox', false),
+    loop = input('checkbox', false),
+    left = range(0, 1, .001, 0),
+    right = range(0, 1, .001, 1),
+    sel = el('div', 'selection'),
+    head = el('div', 'head'),
+    film = canvas(960, 104),
+    bar = el('div', 'timeline', film, el('div', 'track', sel, head), left, right);
+  const a = input('text', ''),
+    b = input('text', ''),
+    position = el('small', ''),
+    len = el('strong', 'aux'),
+    err = el('p', 'bad aux'),
+    cut = select([
+      ['exact', '精密カット（再エンコード）'],
+      ['fast', '高速カット（コピー）']
+    ], 'exact', () => {
+      warn.hidden = cut.value !== 'fast';
+      update()
+    }),
+    warn = info('高速カットではキーフレーム位置により開始・終了にずれが出ます。形式を変更する場合は精密カットをご利用ください。');
+  let dur = 0,
+    s = 0,
+    e = 0,
+    fps = 0,
+    drawId = 0,
+    clone = null,
+    dead = false,
+    shown = false;
+  label(left, '開始ハンドル');
+  label(right, '終了ハンドル');
+  warn.hidden = true;
+  const trigger = field('トリミング', checkOn, 'setting'),
+    fastField = field('カット方法', cut);
+
+  function setCurrent(x) {
+    if (v.readyState && Number.isFinite(x)) v.currentTime = Math.max(0, Math.min(x, dur))
+  }
+  const move = d => {
+    v.pause();
+    setCurrent((v.currentTime || 0) + d / (fps || 10))
+  };
+  const back = btn('−0.1秒', null, () => move(-1), 'btn small'),
+    forward = btn('＋0.1秒', null, () => move(1), 'btn small');
+
+  function sync() {
+    err.textContent = '';
+    a.value = clock(s);
+    b.value = clock(e);
+    left.value = s;
+    right.value = e;
+    left.setAttribute('aria-valuetext', clock(s));
+    right.setAttribute('aria-valuetext', clock(e));
+    sel.style.left = 100 * s / dur + '%';
+    sel.style.width = 100 * (e - s) / dur + '%';
+    len.textContent = '選択時間 ' + clock(e - s);
+    pos()
+  }
+
+  function pos() {
+    position.textContent = '現在 ' + clock(v.currentTime || 0);
+    head.style.left = (dur ? Math.min(100, v.currentTime / dur * 100) : 0) + '%'
+  }
+
+  function setPair(x, y, t) {
+    if (!(Number.isFinite(x) && Number.isFinite(y) && x >= 0 && y <= dur + .0006 && y - x >= .0009)) {
+      err.textContent = '開始を終了より前にし、0秒から動画・音声の長さまでの範囲で指定してください。';
+      return false
+    }
+    s = x;
+    e = Math.min(y, dur);
+    sync();
+    if (t != null) setCurrent(t);
+    return true
+  }
+
+  function manual() {
+    return setPair(unclock(a.value), unclock(b.value))
+  }
+  a.onchange = b.onchange = manual;
+  left.onfocus = () => {
+    left.style.zIndex = '2';
+    right.style.zIndex = '1'
+  };
+  right.onfocus = () => {
+    right.style.zIndex = '2';
+    left.style.zIndex = '1'
+  };
+  left.oninput = () => {
+    const x = Math.min(+left.value, e - .001);
+    setPair(x, e, x)
+  };
+  right.oninput = () => {
+    const y = Math.max(+right.value, s + .001);
+    setPair(s, y, y)
+  };
+  const timeUpdate = () => {
+    pos();
+    if (shown && loop.checked && !v.paused && v.currentTime >= e) setCurrent(s)
+  };
+  v.addEventListener('timeupdate', timeUpdate);
+  v.addEventListener('ended', () => {
+    if (shown && loop.checked) {
+      setCurrent(s);
+      v.play().catch(() => {})
+    }
+  });
+  loop.onchange = () => {
+    if (loop.checked) {
+      setCurrent(s);
+      v.play().catch(() => toast('プレビューの再生ボタンを押してください。'))
+    }
+  };
+
+  function reset() {
+    s = 0;
+    e = dur;
+    sync();
+    loop.checked = false;
+    setCurrent(0)
+  }
+
+  function whenDur(n, f) {
+    if (f) {
+      fps = f;
+      back.textContent = '1コマ戻す';
+      forward.textContent = '1コマ進む'
+    }
+    if (!positive(n) || Math.abs(dur - n) < .001) {
+      if (shown && v.videoWidth) draw();
+      return
+    }
+    const full = e === dur || !dur;
+    dur = Math.round(n * 1000) / 1000;
+    left.max = right.max = dur;
+    if (full || e > dur) e = dur;
+    if (s >= e) s = 0;
+    sync();
+    if (shown) draw()
+  }
+  async function draw() {
+    const id = ++drawId,
+      g = film.getContext('2d');
+    stopMedia(clone);
+    clone = null;
+    g.fillStyle = '#29354b';
+    g.fillRect(0, 0, film.width, film.height);
+    if (v.tagName === 'AUDIO' || !v.videoWidth) {
+      if (m.file && m.file.size < 30000000 && window.AudioContext && dur < 600) {
+        let ac;
+        try {
+          ac = new AudioContext();
+          const data = (await ac.decodeAudioData(await m.file.arrayBuffer())).getChannelData(0);
+          if (id !== drawId) return;
+          g.fillStyle = '#91caff';
+          for (let i = 0; i < 960; i += 3) {
+            let amp = 0;
+            for (let j = Math.floor(i * data.length / 960); j < (i + 3) * data.length / 960; j += 4) amp = Math.max(
+              amp, Math.abs(data[j] || 0));
+            g.fillRect(i, 52 - amp * 50, 2, Math.max(1, amp * 100))
+          }
+          return
+        } catch {} finally {
+          ac?.close().catch(() => {})
+        }
+      }
+      g.fillStyle = '#ccc';
+      for (let i = 0; i < 960; i += 12) g.fillRect(i, 42, 2, i % 60 ? 10 : 24);
+      return
+    }
+    const u = clone = el('video');
+    u.muted = true;
+    u.playsInline = true;
+    u.preload = 'auto';
+    u.src = v.currentSrc || v.src;
+    try {
+      if (u.readyState < 2) await atEvent(u, 'loadeddata', 15000);
+      const ratio = Math.max(96 / u.videoWidth, 104 / u.videoHeight),
+        w = u.videoWidth * ratio,
+        h = u.videoHeight * ratio;
+      for (let i = 0; i < 10 && id === drawId && !dead; i++) {
+        await seek(u, (i + .2) / 10 * dur);
+        if (id !== drawId || dead) break;
+        g.save();
+        g.beginPath();
+        g.rect(96 * i, 0, 96, 104);
+        g.clip();
+        g.drawImage(u, 96 * i + (96 - w) / 2, (104 - h) / 2, w, h);
+        g.restore()
+      }
+    } catch {} finally {
+      stopMedia(u);
+      if (u === clone) clone = null
+    }
+  }
+
+  function toggle() {
+    shown = checkOn.checked && !box.hidden;
+    body.hidden = !shown;
+    if (shown) {
+      v.loop = false;
+      if (!dur) whenDur(v.duration);
+      if (dur) draw()
+    } else {
+      loop.checked = false;
+      v.loop = !!m.gif;
+      drawId++;
+      stopMedia(clone);
+      clone = null
+    }
+    update()
+  }
+  checkOn.onchange = toggle;
+  const timeField = (t, n, start) => el('div', 'stack g1', field(t + '（HH:MM:SS.mmm）', n), btn('現在位置を' + t + 'に設定',
+    null, () => {
+      const t = Math.round(v.currentTime * 1000) / 1000;
+      if (start) setPair(t, e);
+      else setPair(s, t)
+    }, 'act'));
+  body.append(bar, el('div', 'between', position, wrap(back, forward)), el('div', 'grid', timeField('開始', a, true),
+    timeField('終了', b, false)), err, el('div', 'between', len, btn('リセット', 'history', reset, 'act')), field(
+    '選択範囲をループ再生', loop, 'setting'), fastField, warn);
+  body.hidden = true;
+  box.append(trigger, body);
+  whenDur(m.duration);
+  return {
+    box,
+    whenDur,
+    resetSource() {
+      drawId++;
+      stopMedia(clone);
+      clone = null;
+      dur = 0;
+      s = e = 0;
+      checkOn.checked = false;
+      shown = false;
+      loop.checked = false;
+      body.hidden = true;
+      cut.value = 'exact';
+      warn.hidden = true;
+      fps = 0;
+      back.textContent = '−0.1秒';
+      forward.textContent = '＋0.1秒';
+      whenDur(m.duration)
+    },
+    refresh(available, canFast) {
+      box.hidden = !available;
+      checkOn.disabled = !dur;
+      trigger.title = dur ? '' : '再生時間が必要です。詳細を解析してください。';
+      shown = available && checkOn.checked;
+      if (!shown) loop.checked = false;
+      v.loop = !!m.gif && !shown;
+      fastField.hidden = !canFast;
+      warn.hidden = !canFast || cut.value !== 'fast'
+    },
+    get on() {
+      return shown
+    },
+    get fast() {
+      return shown && !fastField.hidden && cut.value === 'fast'
+    },
+    read() {
+      if (!shown) return {
+        trim: false
+      };
+      if (!manual()) throw error(err.textContent);
+      return {
+        trim: true,
+        fast: this.fast,
+        start: s,
+        end: e
+      }
+    },
+    dispose() {
+      dead = true;
+      drawId++;
+      stopMedia(clone);
+      film.width = 1
+    }
+  }
+}
+
+// Shared editor. Source renditions are separate from the output encoder.
+const orig = ['orig', 'オリジナル'],
+  videoOpts = [orig, ['mp4', 'MP4'],
+    ['webm', 'WebM'],
+    ['mov', 'MOV'],
+    ['mkv', 'MKV'],
+    ['gif', 'GIF']
+  ],
+  fpsOpts = [orig, ...[24, 25, 30, 50, 60].map(n => [String(n), n + ' fps'])],
+  sizes = [2160, 1440, 1080, 720, 480, 360, 240, 144],
+  vqOpts = [
+    ['best', '最高'],
+    ['high', '高'],
+    ['normal', '標準'],
+    ['small', '容量優先']
+  ],
+  audioOpts = Object.keys(audioEnc).map(k => [k, k.toUpperCase()]),
+  brOpts = [64, 96, 128, 192, 256, 320].map(v => [String(v), v + ' kbps']),
+  sampleOpts = [orig, ['44100', '44,100 Hz'],
+    ['48000', '48,000 Hz']
+  ];
+
+function pretty(f) {
+  return join(dims(f) && dims(f) + ' / ' + res(f), f.ext?.toUpperCase(), f.codec?.toUpperCase(), f.rate && fmt(f.rate /
+    1000) + ' kbps', f.size && bytes(f.size))
+}
+
+function pickQuality(m) {
+  const target = Number(cfg.quality);
+  if (cfg.quality === 'min') return m.formats.length - 1;
+  if (!target) return 0;
+  const ix = m.formats.findIndex(f => f.w && f.h && Math.min(f.w, f.h) <= target);
+  return ix < 0 ? m.formats.length - 1 : ix
+}
+const clampQ = v => Math.max(1, Math.min(100, Math.round(+v || 92)));
+
+function createEditor(host, m, p, i) {
+  const isLocal = !!m.file,
+    photo = m.photo,
+    isAudio = m.kind === 'audio',
+    file = m.file;
+  let ix = pickQuality(m),
+    f = m.formats[ix],
+    mode = photo ? 'image' : isAudio ? 'audio' : 'video',
+    dur = m.duration || 0,
+    dead = false,
+    gen = 0,
+    meta = null,
+    sourceUrl = isLocal ? obj(file) : '',
+    audioKnown = m.gif ? false : null;
+  const panel = el('div', 'card stack g4 pop'),
+    heading = el('div', 'between'),
+    fields = el('div', 'grid'),
+    form = el('div', 'stack g4'),
+    banner = el('div', 'stack g2'),
+    details = el('div', 'stack g2'),
+    modes = el('div', 'segments'),
+    preview = el('div', 'notice aux'),
+    warn = info(''),
+    action = btn('', 'download', execute, 'btn primary full'),
+    status = info(''),
+    player = photo ? null : el(isAudio ? 'audio' : 'video', 'player');
+  const localName = file?.name.replace(/\.[^.]+$/, '') || '';
+
+  function currentThumb() {
+    return m.thumb || ''
+  }
+  if (isLocal) heading.append(el('h3', 'grow', file.name), round('ファイルを閉じる', 'clear', () => {
+    if (job?.c.editor === api) cancelJob();
+    api.dispose();
+    local = null;
+    set(host)
+  }));
+  else {
+    heading.append(el('h3', '', kinds[m.kind] + (p.media.length > 1 ? ' ' + (i + 1) : '')));
+    if (m.gif) heading.append(span('GIF投稿', 'chip'))
+  }
+  const quality = select(m.formats.map((x, k) => [String(k), (k === 0 ? '最高画質　' : '') + pretty(x)]), String(ix), v => {
+    ix = Number(v);
+    source()
+  });
+  const inputQuality = field('配信画質', quality);
+  inputQuality.hidden = photo || isLocal;
+
+  function control(list, v) {
+    return select(list, v, update)
+  }
+  const vf = control(videoOpts.map(([k, t]) => [k, t, k !== 'orig' && !hasCore]), cfg.video),
+    sz = control([orig, ...sizes.map(n => [String(n), n + 'p'])], 'orig'),
+    fps = control(fpsOpts, cfg.fps),
+    vq = control(vqOpts, cfg.vq),
+    reencode = input('checkbox', false),
+    gf = control([6, 8, 10, 12, 15, 20, 24].map(t => [String(t), t + ' fps']), '12'),
+    gs = control([240, 320, 480, 640, 800].map(x => [String(x), '長辺 ' + x + ' px 以内']), '480');
+  reencode.onchange = update;
+  const af = control(audioOpts, cfg.audio),
+    br = control(brOpts, cfg.bitrate),
+    sr = control(sampleOpts, cfg.sample),
+    ch = control([orig, ['1', 'モノラル'],
+      ['2', 'ステレオ']
+    ], 'orig');
+  const imageFormat = control([orig, ...imageTypes], cfg.image),
+    which = control([...(m.thumb ? [
+        ['thumb', '動画サムネイル']
+      ] : []), ['current', '現在のフレーム'],
+      ['frame', '時刻を指定']
+    ]),
+    when = input('text', '00:00:00.000'),
+    iq = range(1, 100, 1, clampQ(cfg.iq)),
+    iqLabel = field('品質', iq);
+  iq.oninput = () => {
+    iqLabel.firstChild.textContent = '品質 ' + iq.value + '%'
+  };
+  iq.oninput();
+  when.onchange = update;
+  const buttons = {},
+    trim = player ? timeline(player, m, update) : null;
+  for (const [k, t] of [
+      ['video', '動画'],
+      ['audio', '音声'],
+      ['image', '画像']
+    ]) {
+    const b = btn(t, null, () => {
+      mode = k;
+      update()
+    }, 'segment');
+    buttons[k] = b;
+    modes.append(b)
+  }
+  modes.setAttribute('role', 'group');
+  modes.setAttribute('aria-label', '出力の種類');
+  const vformat = field('保存形式', vf),
+    vsize = field('出力解像度（短辺）', sz),
+    vfps = field('フレームレート', fps),
+    vquality = field('変換品質', vq),
+    force = field('画質を指定して再エンコード', reencode, 'setting'),
+    gifF = field('GIFのフレームレート', gf),
+    gifS = field('GIFのサイズ', gs),
+    aformat = field('音声形式', af),
+    arate = field('ビットレート', br),
+    asample = field('サンプリング周波数', sr),
+    ach = field('チャンネル', ch),
+    imsource = field('画像の取得元', which),
+    iformat = field('画像形式', imageFormat),
+    iw = field('時刻（HH:MM:SS.mmm）', when);
+  fields.append(vformat, vsize, vfps, vquality, gifF, gifS, aformat, arate, asample, ach, imsource, iformat, iw,
+    iqLabel);
+  const analyze = btn('詳細を解析', 'film', probe, 'act'),
+    sourceActions = el('div', 'wrap'),
+    nav = el('div', 'between', details, sourceActions);
+  const spec = detail('メディア詳細', nav);
+  const audioHint = info('音声トラックがないため抽出できません。');
+  if (player) {
+    player.playsInline = true;
+    player.controls = true;
+    player.preload = 'metadata';
+    player.loop = !!m.gif;
+    if (m.thumb) player.poster = m.thumb
+  }
+  const playerWarning = el('div', 'notice aux');
+  playerWarning.hidden = true;
+  const notice = info('ブラウザで直接保存できない場合は、配信元を開いてブラウザの保存操作をお使いください。');
+  const more = el('div', 'stack g2');
+  panel.append(heading, inputQuality);
+  if (player) panel.append(player, playerWarning);
+  panel.append(spec, modes, audioHint, form);
+  form.append(fields, force, warn);
+  if (trim) form.append(trim.box);
+  form.append(preview, banner, action, more);
+  set(host, panel);
+
+  function showMeta() {
+    set(details, info(pretty(f)), f.size ? info(fmt(f.size) + ' バイト') : null, dur ? info('再生時間 ' + clock(dur)) : null,
+      meta?.fps ? info('平均 ' + Number(meta.fps.toFixed(3)) + ' fps') : null, meta?.a ? info('音声 ' + meta.a
+        .toUpperCase()) : null);
+    set(sourceActions, player && hasCore ? analyze : null);
+    sourceActions.hidden = !!(isLocal && !hasCore);
+    if (!isLocal) {
+      const u = el('small', '', f.url);
+      u.style.userSelect = 'text';
+      details.append(u)
+    }
+  }
+
+  function source() {
+    gen++;
+    f = m.formats[ix];
+    dur = m.duration || 0;
+    meta = null;
+    audioKnown = m.gif ? false : null;
+    set(banner);
+    set(playerWarning);
+    trim?.resetSource();
+    if (player) {
+      const ver = gen;
+      player.onloadedmetadata = () => {
+        if (dead || gen !== ver) return;
+        if (player.videoWidth) {
+          f.w = player.videoWidth;
+          f.h = player.videoHeight
+        }
+        if (positive(player.duration)) dur = player.duration;
+        if (!m.gif && (player.audioTracks?.length > 0 || player.mozHasAudio === true)) audioKnown = true;
+        else if ((player.audioTracks?.length === 0 || player.mozHasAudio === false) && !isAudio) audioKnown = false;
+        trim.whenDur(dur, meta?.fps);
+        showMeta();
+        update()
+      };
+      player.onerror = () => {
+        if (dead || gen !== ver) return;
+        set(playerWarning, info('このブラウザではプレビューできません。' + (isLocal ? '詳細を解析すると変換できる場合があります。' : '直接保存や別の画質をお試しください。')))
+      };
+      player.src = isLocal ? sourceUrl : f.url
+    }
+    showMeta();
+    update()
+  }
+
+  function receiveMeta(v, version) {
+    if (dead || version !== gen) return;
+    meta = v;
+    audioKnown = !!v.a;
+    if (!v.v && v.a) mode = 'audio';
+    if (v.w && v.h) {
+      f.w = v.w;
+      f.h = v.h
+    }
+    if (v.v) f.codec = v.v;
+    if (v.rate) f.rate = v.rate;
+    if (v.duration) dur = v.duration;
+    trim?.whenDur(dur, v.fps);
+    showMeta();
+    update()
+  }
+
+  function options(strict = false) {
+    const a = mode === 'audio',
+      im = mode === 'image',
+      frame = im && !photo && which.value !== 'thumb',
+      thumb = im && !photo && !frame;
+    const tr = strict ? trim?.read() || {
+      trim: false
+    } : {
+      trim: !!trim?.on,
+      fast: !!trim?.fast
+    };
+    const at = which.value === 'current' ? player?.currentTime || 0 : unclock(when.value);
+    if (strict && frame && (!Number.isFinite(at) || at < 0 || dur && at >= dur && which.value === 'frame')) throw error(
+      'フレームの時刻を範囲内で入力してください。例　00:00:02.500');
+    const origExt = thumb ? extOf(m.thumb) || 'jpg' : frame ? 'png' : f.ext;
+    let ext = a ? af.value : im ? imageFormat.value : vf.value;
+    const raw = ext === 'orig';
+    if (raw) ext = origExt;
+    if (!im && !a && raw && tr.trim && !['mp4', 'mov', 'webm', 'mkv'].includes(ext)) ext = 'mp4';
+    const gif = ext === 'gif' && !im;
+    const size = raw ? 'orig' : sz.value,
+      fpsOut = raw ? 'orig' : fps.value;
+    const isOriginal = raw && !tr.trim && !frame;
+    let out = a || thumb ? {} : {
+      w: f.w,
+      h: f.h
+    };
+    if (!a && !im && !isOriginal && f.w && f.h) out = scaled(f.w, f.h, Number(gif ? gs.value : size) || 0, gif);
+    const o = {
+      ...tr,
+      ext,
+      raw,
+      gif,
+      frame,
+      thumb,
+      mode,
+      at,
+      isOriginal,
+      size,
+      fps: fpsOut,
+      vq: vq.value,
+      force: !raw && reencode.checked,
+      gifFps: +gf.value,
+      gifSize: +gs.value,
+      bitrate: br.value,
+      sample: sr.value,
+      ch: ch.value,
+      iq: +iq.value
+    };
+    const c = {
+      p,
+      i,
+      ext,
+      f: out,
+      localName,
+      type: a ? 'audio' : im ? (m.gif && photo && raw ? 'gif' : 'photo') : gif || m.gif && raw ? 'gif' : 'video',
+      thumb: currentThumb(),
+      source: isLocal ? null : thumb ? m.thumb : f.url,
+      editor: api
+    };
+    return {
+      o,
+      c
+    }
+  }
+
+  function update() {
+    if (dead) return;
+    if (audioKnown === false && mode === 'audio') mode = 'video';
+    buttons.video.disabled = photo || isAudio || !!(meta && !meta.v);
+    buttons.image.disabled = isAudio || !!(meta && !meta.v);
+    buttons.audio.disabled = photo || audioKnown === false || !hasCore;
+    buttons.audio.title = audioKnown === false ? '音声トラックがありません。' : '音声を抽出';
+    audioHint.hidden = photo || audioKnown !== false;
+    for (const k in buttons) buttons[k].setAttribute('aria-pressed', String(mode === k));
+    const video = mode === 'video',
+      audio = mode === 'audio',
+      im = mode === 'image',
+      gif = video && vf.value === 'gif',
+      raw = video && vf.value === 'orig',
+      frame = im && !photo && which.value !== 'thumb';
+    for (const opt of sz.options)
+      if (opt.value !== 'orig') opt.disabled = !(f.w && f.h) || Math.min(f.w, f.h) < +opt.value;
+    if (sz.selectedOptions[0]?.disabled) sz.value = 'orig';
+    imageFormat.options[0].disabled = frame;
+    if (frame && imageFormat.value === 'orig') imageFormat.value = 'png';
+    const show = (b, ...nodes) => nodes.forEach(n => n.hidden = !b);
+    show(video, vformat);
+    show(video && !raw && !gif, vsize, vfps);
+    show(gif, gifF, gifS);
+    show(audio, aformat, ach);
+    show(audio && af.value !== 'ogg', asample);
+    show(audio && !['flac', 'wav'].includes(af.value), arate);
+    show(im && !photo, imsource);
+    show(im, iformat);
+    show(frame && which.value === 'frame', iw);
+    show(im && ['jpg', 'webp'].includes(imageFormat.value), iqLabel);
+    const fastOk = video && raw && ['mp4', 'mkv', 'mov', 'webm'].includes(f.ext) || audio && isAudio && af.value === f
+      .ext && ch.value === 'orig' && sr.value === 'orig';
+    trim?.refresh(!im && hasCore, fastOk);
+    const forced = !!trim?.on || sz.value !== 'orig' || fps.value !== 'orig';
+    show(video && !raw && !gif && !forced, force);
+    show(video && !gif && ((!raw && (reencode.checked || forced)) || (raw && trim?.on && !trim.fast)), vquality);
+    const {
+      o,
+      c
+    } = options();
+    warn.textContent = gif ? 'GIFには音声が含まれません。長い動画は短く切り出すと容量を抑えられます。' : video && !raw && !forced && !reencode.checked ?
+      '互換性がある映像・音声は再圧縮せずにコピーします。' : audio && af.value === 'ogg' ? 'OGGはOpus（48 kHz）で出力します。' : audio && trim?.fast ?
+      '高速カットでは元の音声ビットレートを維持します。' : frame ? '再生を止めた位置、または指定した時刻の画像を保存できます。' : '';
+    warn.hidden = !warn.textContent;
+    arate.hidden = arate.hidden || !!(audio && trim?.fast);
+    set(preview, el('small', '', 'ファイル名'), el('div', 'bold', filename(c)), dims(c.f) ? el('small', '', dims(c.f)) :
+      null);
+    const labelText = audio ? (isAudio ? '音声を保存' : '音声を抽出') : im ? photo ? '画像を保存' : o.thumb ? 'サムネイルを保存' : 'フレームを保存' :
+      gif ? 'GIFに変換' : m.gif && o.isOriginal ? f.ext.toUpperCase() + 'として保存' : o.isOriginal ? '動画を保存' : '動画を変換';
+    set(action, icon('download', 20), labelText);
+    action.disabled = (!hasCore && (audio || video && !o.isOriginal)) || !!(meta && !meta.v && video);
+    more.replaceChildren();
+    more.hidden = isLocal && hasCore;
+    if (!isLocal) more.append(direct(p, c.source), notice);
+    if (!hasCore) more.append(info('この環境ではFFmpeg変換を利用できません。'));
+  }
+  async function getBlob(c, j) {
+    if (file) return file;
+    const b = await fetchMedia(c.source, j.signal, (...v) => j.transfer(...v));
+    if (!dead && c.source === f.url) {
+      f.size = b.size;
+      showMeta()
+    }
+    return b
+  }
+  async function probe() {
+    const version = gen;
+    if (job) {
+      topJob();
+      return
+    }
+    if (!await permit(p) || dead || version !== gen || job) return;
+    const c = {
+      p,
+      i,
+      ext: f.ext,
+      f,
+      localName,
+      type: m.kind,
+      source: f.url,
+      thumb: m.thumb,
+      editor: api
+    };
+    releaseOutput();
+    const j = progressJob(c);
+    job = j;
+    try {
+      j.step('メディアを解析中');
+      const blob = await getBlob(c, j);
+      const data = await transcode(blob, {
+        probeOnly: true
+      }, j);
+      guard(j.signal);
+      receiveMeta(data, version);
+      toast('解析が完了しました。')
+    } catch (e) {
+      if (!j.signal.aborted && !dead) showError(banner, userError(e, 'メディアを解析できませんでした。'), e.raw)
+    } finally {
+      if (job === j) {
+        job = null;
+        releaseOutput();
+        if (!dead) {
+          spec.open = true;
+          spec.scrollIntoView({
+            block: 'center'
+          })
+        }
+      }
+    }
+  }
+  async function execute() {
+    set(banner);
+    let opts;
+    try {
+      opts = options(true)
+    } catch (e) {
+      showError(banner, e.message);
+      return
+    }
+    const {
+      c,
+      o
+    } = opts, version = gen;
+    if (job) {
+      topJob();
+      toast('他の処理が進行中です。');
+      return
+    }
+    if (!await permit(p) || dead || version !== gen) return;
+    if (!o.isOriginal && o.mode !== 'image' && file?.size > 256 * 1024 * 1024 && !await ask('大きなファイルです',
+        '変換中にメモリが不足してタブが閉じることがあります。続けますか？')) return;
+    return run(c, async j => {
+      const signal = j.signal;
+      if (o.frame && isLocal && player.readyState >= 2 && player.videoWidth) {
+        try {
+          player.pause();
+          await seek(player, o.at);
+          guard(signal);
+          const cv = canvas(player.videoWidth, player.videoHeight);
+          cv.getContext('2d').drawImage(player, 0, 0);
+          return await canvasOut(cv, c.ext, o.iq)
+        } catch {
+          guard(signal)
+        }
+      }
+      const b = await getBlob(c, j);
+      guard(signal);
+      if (o.thumb) {
+        try {
+          const im = await bitmap(b);
+          c.f = {
+            w: im.width,
+            h: im.height
+          };
+          im.close?.()
+        } catch {}
+        guard(signal)
+      }
+      if (o.isOriginal) {
+        const ext = Object.keys(MIME).find(k => MIME[k] === b.type);
+        if (!file && ext) c.ext = ext;
+        return b
+      }
+      const seen = x => {
+        receiveMeta(x, version);
+        if (o.frame) c.f = {
+          w: x.w,
+          h: x.h
+        };
+        else if (o.mode === 'video' && x.w && x.h) c.f = scaled(x.w, x.h, Number(o.gif ? o.gifSize : o
+          .size) || 0, o.gif)
+      };
+      if (o.frame) {
+        const still = await transcode(b, {
+          ...o,
+          mode: 'frame',
+          ext: 'png',
+          trim: false
+        }, j, seen);
+        guard(signal);
+        return c.ext === 'png' ? still : imageConvert(still, c.ext, o.iq)
+      }
+      if (o.mode === 'image') {
+        j.step('画像を変換中');
+        return imageConvert(b, c.ext, o.iq)
+      }
+      return transcode(b, o, j, seen)
+    })
+  }
+  const api = {
+    play() {
+      if (!player) return;
+      player.scrollIntoView({
+        block: 'center'
+      });
+      player.play().catch(() => toast('再生できない場合は別の画質をお試しください。'))
+    },
+    update,
+    get player() {
+      return player
+    },
+    get format() {
+      return f
+    },
+    dispose() {
+      dead = true;
+      gen++;
+      trim?.dispose();
+      if (player) {
+        player.onerror = player.onloadedmetadata = null;
+        stopMedia(player)
+      }
+      revoke(sourceUrl);
+      sourceUrl = '';
+      set(host)
+    }
+  };
+  source();
+  return api
+}
+
+function loadFile(file) {
+  if (!file?.size) {
+    toast('空のファイルは扱えません。');
+    return
+  }
+  const ext = file.name.split('.').pop().toLowerCase(),
+    audio = file.type.startsWith('audio/') || /^(m4a|aac|mp3|wav|flac|ogg|opus|weba|aiff|wma)$/.test(ext);
+  if (!audio && !file.type.startsWith('video/') && !/^(mkv|mov|m4v|mp4|avi|webm|mpg|mpeg|ts|wmv)$/.test(ext)) {
+    toast('動画または音声ファイルを1つ選択してください。');
+    return
+  }
+  if (job?.c.editor === local) cancelJob();
+  local?.dispose();
+  const m = {
+    file,
+    kind: audio ? 'audio' : 'video',
+    photo: false,
+    formats: [{
+      size: file.size,
+      ext: /^[a-z0-9]{2,6}$/.test(ext) && Object.keys(MIME).includes(ext) ? ext : 'bin'
+    }]
+  };
+  local = createEditor($('local'), m, null, 0);
+  $('local').scrollIntoView({
+    block: 'start'
+  })
+}
+$('pickFile').onclick = () => $('file').click();
+$('file').onchange = e => {
+  if (e.target.files[0]) loadFile(e.target.files[0]);
+  e.target.value = ''
+};
+dropZone($('drop'), d => {
+  if (d.files.length !== 1) toast('ファイルは1件ずつ選択してください。');
+  else loadFile(d.files[0])
+});
+
+// Post image renderer. A two-pass layout keeps long text and captions inside the canvas.
+const exportKeys = {
+  avatar: 'プロフィール画像',
+  name: '表示名',
+  user: 'ユーザーID',
+  verified: '認証バッジ',
+  text: '投稿本文',
+  media: '添付メディア',
+  date: '投稿日',
+  stats: 'エンゲージメント',
+  quote: '引用投稿',
+  url: '出典URL'
+};
+
+function exportPanel(p) {
+  const options = Object.fromEntries(Object.keys(exportKeys).map(k => [k, true])),
+    format = select(imageTypes, 'png', refresh),
+    theme = select([
+      ['system', 'システム設定'],
+      ['light', 'ライト'],
+      ['dark', 'ダーク']
+    ], 'system'),
+    size = select([
+      ['1', '1倍'],
+      ['2', '2倍'],
+      ['3', '3倍']
+    ], cfg.scale),
+    bg = select([
+      ['white', 'ホワイト'],
+      ['black', 'ブラック'],
+      ['transparent', '透明'],
+      ['custom', '指定色']
+    ], 'white', refresh),
+    color = input('color', '#dbeafe'),
+    colorField = field('背景色', color),
+    q = range(1, 100, 1, clampQ(cfg.iq)),
+    quality = field('品質', q);
+  q.oninput = () => quality.firstChild.textContent = '品質 ' + q.value + '%';
+  q.oninput();
+
+  function refresh() {
+    bg.options[2].disabled = format.value === 'jpg';
+    if (bg.options[2].disabled && bg.value === 'transparent') bg.value = 'white';
+    colorField.hidden = bg.value !== 'custom';
+    quality.hidden = format.value === 'png'
+  }
+  refresh();
+  const list = el('div', 'grid');
+  for (const [k, t] of Object.entries(exportKeys)) {
+    if (k === 'stats' && !p.stats.length || k === 'quote' && !p.quote || k === 'verified' && !p.verified || k ===
+      'avatar' && !p.avatar || k === 'media' && (!p.media.length || p.sensitive) || k === 'date' && !p.date || k ===
+      'text' && !p.text) continue;
+    list.append(check(t, true, v => options[k] = v, 'setting'))
+  }
+  const action = btn('画像を作成', 'image', async () => {
+    const o = {
+      ...options,
+      ext: format.value,
+      q: +q.value,
+      scale: +size.value,
+      dark: theme.value === 'dark' || theme.value === 'system' && darkQuery.matches,
+      bg: bg.value === 'custom' ? color.value : bg.value
+    };
+    d.close();
+    if (!await permit(p) || p !== post) return;
+    const c = {
+      p,
+      type: 'card',
+      ext: o.ext,
+      f: {},
+      i: 0,
+      thumb: p.avatar
+    };
+    run(c, async j => {
+      j.step('投稿画像を作成中');
+      const images = new Map(),
+        missing = [],
+        queue = [];
+
+      function collect(t, prefix = '') {
+        if (o.avatar && t.avatar) queue.push([t.avatar, prefix + 'プロフィール画像']);
+        if (o.media && !t.sensitive) t.media.forEach((m, i) => {
+          if (m.blocked || !m.thumb) missing.push(prefix + '添付 ' + (i + 1));
+          else queue.push([m.thumb, prefix + '添付 ' + (i + 1)])
+        })
+      }
+      collect(p);
+      if (o.quote && p.quote && !p.quote.blocked) collect(p.quote, '引用の');
+      try {
+        for (const [url, title] of queue) {
+          if (images.has(url)) continue;
+          try {
+            const b = await fetchMedia(url, j.signal);
+            guard(j.signal);
+            let im = await bitmap(b);
+            if (im.width * im.height > 6000000) {
+              const r = Math.min(1, 2100 / Math.max(im.width, im.height)),
+                cv = canvas(Math.round(im.width * r), Math.round(im.height * r));
+              cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height);
+              im.close?.();
+              im = cv
+            }
+            images.set(url, im)
+          } catch {
+            guard(j.signal);
+            missing.push(title)
+          }
+        }
+        guard(j.signal);
+        if (missing.length && !await ask('一部の画像を読み込めません', missing.join('、') + 'を除いて作成しますか？', '除いて作成')) {
+          cancelJob();
+          throw abort()
+        }
+        if (document.fonts) await document.fonts.ready;
+        guard(j.signal);
+        const cv = drawPost(p, o, images);
+        c.f = {
+          w: cv.width,
+          h: cv.height
+        };
+        return await canvasOut(cv, o.ext, o.q)
+      } finally {
+        for (const im of images.values()) im.close?.();
+        images.clear()
+      }
+    })
+  }, 'btn primary');
+  const d = modal('投稿を画像化', [el('div', 'grid', field('形式', format), field('解像度', size), field('表示テーマ', theme), field(
+    'カードの周囲', bg), colorField, quality), el('h3', '', '表示項目'), list, info(
+    '動画はサムネイルを使用します。非公式の再現画像であることを示す表記は常に入ります。'), action])
+}
+
+function drawPost(p, o, images) {
+  const temp = canvas(1, 1),
+    m = temp.getContext('2d'),
+    ops = [],
+    W = 688,
+    ink = o.dark ? '#e7e9ea' : '#0f1419',
+    sub = o.dark ? '#a2a9b0' : '#536471',
+    base = o.dark ? '#000' : '#fff',
+    line = o.dark ? '#333639' : '#dce3e8',
+    blue = o.dark ? '#55bafa' : '#006ca9';
+  const font = (n, b) => (b ? 'bold ' : '') + n + 'px ' + getComputedStyle(document.body).fontFamily;
+  const seg = Intl.Segmenter ? new Intl.Segmenter('ja', {
+    granularity: 'grapheme'
+  }) : null;
+
+  function rect(g, x, y, w, h, r) {
+    r = Math.min(r, w / 2, h / 2);
+    g.beginPath();
+    g.moveTo(x + r, y);
+    g.arcTo(x + w, y, x + w, y + h, r);
+    g.arcTo(x + w, y + h, x, y + h, r);
+    g.arcTo(x, y + h, x, y, r);
+    g.arcTo(x, y, x + w, y, r);
+    g.closePath()
+  }
+
+  function text(t, x, y, w, size, col = ink, bold = false) {
+    const f = font(size, bold);
+    m.font = f;
+    const ht = Math.ceil(size * 1.5);
+    for (const part of t.replace(/\r\n?/g, '\n').split('\n')) {
+      let l = '',
+        len = 0;
+      const flush = () => {
+        const s = l,
+          top = y;
+        ops.push(g => {
+          g.font = f;
+          g.fillStyle = col;
+          g.fillText(s, x, top + size, w)
+        });
+        y += ht;
+        l = '';
+        len = 0
+      };
+      for (const obj of (seg ? seg.segment(part) : Array.from(part))) {
+        const ch = obj.segment ?? obj,
+          k = m.measureText(ch).width;
+        if (l && len + k > w) flush();
+        l += ch;
+        len += k
+      }
+      flush()
+    }
+    return y
+  }
+
+  function picture(im, x, y, w, h, rad) {
+    ops.push(g => {
+      g.save();
+      rect(g, x, y, w, h, rad);
+      g.clip();
+      const scale = Math.max(w / im.width, h / im.height);
+      g.drawImage(im, x + (w - im.width * scale) / 2, y + (h - im.height * scale) / 2, im.width * scale, im.height *
+        scale);
+      g.restore()
+    })
+  }
+
+  function draw(t, x, y, w, quote = false) {
+    const top = y,
+      av = o.avatar && images.get(t.avatar),
+      left = x + (av ? 60 : 0);
+    if (av) picture(av, x, y, 48, 48, 24);
+    if (o.name && t.name) {
+      const nm = t.name,
+        mark = o.verified && t.verified;
+      const ny = y;
+      y = text(nm, left, y, w - left + x - (mark ? 26 : 0), 19, ink, true);
+      if (mark) {
+        const mx = left + Math.min(m.measureText(nm).width + 14, w - left + x - 12);
+        ops.push(g => {
+          g.fillStyle = '#168ed6';
+          g.beginPath();
+          g.arc(mx, ny + 12, 9, 0, Math.PI * 2);
+          g.fill();
+          g.strokeStyle = 'white';
+          g.lineWidth = 2;
+          g.beginPath();
+          g.moveTo(mx - 4, ny + 12);
+          g.lineTo(mx - 1, ny + 15);
+          g.lineTo(mx + 5, ny + 9);
+          g.stroke()
+        })
+      }
+    }
+    if (o.user && t.user) y = text('@' + t.user, left, y, w - left + x, 16, sub);
+    y = Math.max(y, av ? top + 48 : top);
+    if (y > top) y += 16;
+    if (o.text && t.text) y = text(t.text, x, y, w, quote ? 17 : 21) + 16;
+    const pics = o.media && !t.sensitive ? t.media.filter(a => !a.blocked).map(a => images.get(a.thumb)).filter(
+      Boolean) : [];
+    if (pics.length === 1) {
+      const im = pics[0],
+        h = Math.min(820, w * im.height / im.width),
+        width = h * im.width / im.height;
+      picture(im, x + (w - width) / 2, y, width, h, 16);
+      y += h + 16
+    } else if (pics.length > 1) {
+      const cw = (w - 4) / 2,
+        ch = pics.length === 2 ? 300 : 174,
+        rows = Math.ceil(pics.length / 2);
+      pics.forEach((im, i) => {
+        const triple = pics.length === 3;
+        picture(im, x + (triple ? +(i !== 0) : i % 2) * (cw + 4), y + (triple ? +(i === 2) : Math.floor(i / 2)) * (
+          ch + 4), cw, triple && i === 0 ? ch * 2 + 4 : ch, 9)
+      });
+      y += (ch + 4) * rows + 12
+    }
+    if (o.quote && t.quote && !t.quote.blocked) {
+      const start = y,
+        stop = draw(t.quote, x + 16, y + 16, w - 32, true);
+      ops.push(g => {
+        g.strokeStyle = line;
+        g.lineWidth = 1;
+        rect(g, x, start, w, stop - start, 16);
+        g.stroke()
+      });
+      y = stop + 16
+    }
+    if (o.date && t.date) y = text(dateText(t.date), x, y, w, 16, sub) + 12;
+    if (!quote && o.stats && t.stats.length) {
+      const top = y;
+      ops.push(g => {
+        g.fillStyle = line;
+        g.fillRect(x, top, w, 1)
+      });
+      y = text(t.stats.map(([, k, v]) => k + ' ' + compact(v)).join('　　'), x, y + 12, w, 15, sub) + 12
+    }
+    return y
+  }
+  let y = draw(p, 44, 42, 600);
+  if (o.url) y = text(p.url, 44, y, 600, 13, blue) + 8;
+  y = text('Xダウンロード君　·　非公式の再現画像', 44, y, 600, 13, sub) + 36;
+  const H = Math.ceil(y),
+    c = canvas(W * o.scale, H * o.scale),
+    g = c.getContext('2d');
+  g.scale(o.scale, o.scale);
+  if (o.bg !== 'transparent') {
+    g.fillStyle = o.bg;
+    g.fillRect(0, 0, W, H)
+  }
+  rect(g, 16, 16, W - 32, H - 32, 20);
+  g.fillStyle = base;
+  g.fill();
+  g.strokeStyle = line;
+  g.lineWidth = 1;
+  g.stroke();
+  for (const op of ops) op(g);
+  return c
+}
+
+// Only small, static thumbnails and post metadata can enter this store.
+const stores = ['history', 'favorites'],
+  offlineData = {
+    favorites: new Map(),
+    history: new Map()
+  },
+  listState = {},
+  favSet = new Set();
+let dbReady, disabledDB = false,
+  reads = 0,
+  storageGeneration = 0;
+const uid = () => globalThis.crypto?.randomUUID?.() || Date.now().toString(36) + '-' + Math.random().toString(36).slice(
+  2);
+
+function openDB() {
+  if (dbReady) return dbReady;
+  dbReady = new Promise(resolve => {
+    let done = false;
+    const fail = () => {
+      if (done) return;
+      done = true;
+      disabledDB = true;
+      storageWarn('この環境では履歴とお気に入りを端末に記録できません。タブ内でのみ利用できます。');
+      resolve(null)
+    };
+    try {
+      const req = indexedDB.open('XDownloadKun', 1);
+      req.onupgradeneeded = () => {
+        for (const name of stores)
+          if (!req.result.objectStoreNames.contains(name)) req.result.createObjectStore(name, {
+            keyPath: 'key'
+          })
+      };
+      req.onerror = req.onblocked = fail;
+      req.onsuccess = () => {
+        if (done) {
+          req.result.close();
+          return
+        }
+        done = true;
+        req.result.onversionchange = () => req.result.close();
+        resolve(req.result)
+      }
+    } catch {
+      fail()
+    }
+  });
+  return dbReady
+}
+async function db(name, op, val) {
+  const conn = await openDB();
+  const memory = offlineData[name];
+  if (!conn) {
+    if (op === 'getAll') return [...memory.values()];
+    if (op === 'put') memory.set(val.key, val);
+    if (op === 'delete') memory.delete(val);
+    if (op === 'clear') memory.clear();
+    return true
+  }
+  try {
+    return await new Promise((resolve, reject) => {
+      const t = conn.transaction(name, op === 'getAll' ? 'readonly' : 'readwrite'),
+        s = t.objectStore(name),
+        q = val === undefined ? s[op]() : s[op](val);
+      t.oncomplete = () => resolve(op === 'getAll' ? q.result : true);
+      t.onabort = t.onerror = () => reject(t.error)
+    })
+  } catch {
+    storageWarn('保存領域を利用できません。空き容量やブラウザの設定をご確認ください。');
+    return op === 'getAll' ? [] : false
+  }
+}
+
+function thumbData(b) {
+  return bitmap(b).then(im => {
+    try {
+      const n = Math.max(1, Math.round(128 * im.height / im.width)),
+        c = canvas(128, Math.min(n, 144)),
+        g = c.getContext('2d'),
+        r = Math.max(128 / im.width, c.height / im.height);
+      g.drawImage(im, (128 - im.width * r) / 2, (c.height - im.height * r) / 2, im.width * r, im.height * r);
+      return c.toDataURL('image/jpeg', .68)
+    } finally {
+      im.close?.()
+    }
+  })
+}
+async function miniature(u, player) {
+  try {
+    if (cfg.private) return '';
+    if (u && safeAsset(u)) {
+      const a = new AbortController(),
+        timer = setTimeout(() => a.abort(), 6500);
+      try {
+        return await thumbData(await fetchMedia(u, a.signal))
+      } finally {
+        clearTimeout(timer)
+      }
+    }
+    if (player?.videoWidth && player.readyState >= 2) {
+      const c = canvas(128, 96);
+      c.getContext('2d').drawImage(player, 0, 0, 128, 96);
+      return c.toDataURL('image/jpeg', .68)
+    }
+  } catch {}
+  return ''
+}
+
+function serialize(p) {
+  const base = {
+    id: p?.id || '',
+    url: p?.url || '',
+    user: p?.user || '',
+    name: p?.name || '',
+    text: Array.from(p?.text || '').slice(0, 240).join(''),
+    date: p?.date || 0,
+    types: p?.types || [...new Set(p?.media?.map(m => m.kind) || [])]
+  };
+  if (p?.id) base.url = parseURL(base.url).url;
+  return base
+}
+
+function safeRecord(r) {
+  if (!r || typeof r !== 'object' || typeof r.key !== 'string') return false;
+  if (r.id) {
+    try {
+      if (parseURL(r.url).id !== r.id) return false
+    } catch {
+      return false
+    }
+  }
+  if (!/^data:image\/jpeg;base64,/.test(txt(r.thumb))) r.thumb = '';
+  return true
+}
+async function records(k) {
+  return (await db(k, 'getAll')).filter(safeRecord).sort((a, b) => b.time - a.time)
+}
+async function record(o, state) {
+  const {
+    c,
+    name,
+    id
+  } = o;
+  if (!c.log || c.epoch !== recordEpoch || cfg.private || !cfg.history) return;
+  const entry = {
+    ...serialize(c.p),
+    key: id,
+    filename: name,
+    ext: c.ext,
+    resolution: dims(c.f),
+    size: o.blob?.size,
+    time: Date.now(),
+    result: state,
+    kind: c.type,
+    thumb: ''
+  };
+  if (!entry.types.length) entry.types = [entry.kind];
+  const ver = storageGeneration;
+  if (!await db('history', 'put', entry)) return;
+  refreshData();
+  const t = await miniature(c.thumb, c.editor?.player);
+  if (t && ver === storageGeneration && !cfg.private && cfg.history && c.epoch === recordEpoch) {
+    entry.thumb = t;
+    await db('history', 'put', entry);
+    refreshData()
+  }
+}
+const favPending = new Set();
+
+function favButton(p) {
+  const b = btn('', null, async () => {
+    if (cfg.private || favPending.has(p.id)) return;
+    favPending.add(p.id);
+    b.disabled = true;
+    try {
+      if (favSet.has(p.id)) {
+        if (await db('favorites', 'delete', p.id)) {
+          favSet.delete(p.id);
+          toast('お気に入りを解除しました。')
+        }
+      } else {
+        const gen = recordEpoch,
+          ver = storageGeneration,
+          thumb = p.thumb || await miniature((!p.sensitive && p.media?.find(m => m.thumb && !m.blocked)?.thumb) ||
+            p.avatar);
+        if (cfg.private || gen !== recordEpoch || ver !== storageGeneration) return;
+        if (await db('favorites', 'put', {
+            ...serialize(p),
+            key: p.id,
+            time: Date.now(),
+            thumb
+          })) {
+          favSet.add(p.id);
+          toast('お気に入りに追加しました。')
+        }
+      }
+      updateFav();
+      refreshData()
+    } finally {
+      b.disabled = false;
+      favPending.delete(p.id)
+    }
+  }, 'btn small');
+  b.dataset.fav = p.id;
+  paintFav(b);
+  return b
+}
+
+function paintFav(b) {
+  const favorite = favSet.has(b.dataset.fav);
+  const mark = icon('star', 20);
+  if (favorite) mark.style.fill = 'currentColor';
+  set(b, mark, favorite ? 'お気に入りを解除' : 'お気に入りに追加');
+  b.setAttribute('aria-pressed', String(favorite));
+  b.classList.toggle('tint', favorite)
+}
+
+function updateFav() {
+  document.querySelectorAll('[data-fav]').forEach(paintFav)
+}
+async function erase(k, id) {
+  const all = id == null,
+    who = k === 'history' ? '履歴' : 'お気に入り';
+  if (!await ask(who + 'を' + (all ? 'すべて' : '') + '削除しますか？', all ? '保存済みの' + who + 'をすべて削除します。この操作は取り消せません。' :
+      '選んだ1件を削除します。端末に保存したファイルは残ります。', '削除', true)) return;
+  storageGeneration++;
+  if (await db(k, all ? 'clear' : 'delete', id)) {
+    if (k === 'favorites') {
+      if (all) favSet.clear();
+      else favSet.delete(id);
+      updateFav()
+    }
+    toast(who + 'を削除しました。');
+    refreshData()
+  }
+}
+
+function historyArt() {
+  const a = svg('svg', {
+    viewBox: '0 0 112 82',
+    class: 'emptyArt',
+    fill: 'none',
+    'aria-hidden': 'true'
+  });
+
+  function add(d, fill, stroke = 'none', width = 1.5) {
+    a.append(svg('path', {
+      d,
+      fill,
+      stroke,
+      'stroke-width': width,
+      'stroke-linecap': 'round',
+      'stroke-linejoin': 'round'
+    }))
+  }
+  a.append(svg('ellipse', {
+    cx: 55,
+    cy: 73,
+    rx: 40,
+    ry: 5,
+    fill: '#3782fa',
+    opacity: .09
+  }));
+  add('M17 47 29 24q2-3 5-3h42q4 0 6 4l12 22v17H17Z', '#c3dfff', '#86baff');
+  add('M32 50 26 20q-1-4 4-5l32-8q5-1 6 4l6 29Z', '#e0f1ff', '#81baff');
+  add('M36 52V18q0-5 5-5h31q4 0 4 4v35Z', '#f6fbff', '#99c6ff');
+  add('M45 24h21M45 31h13', 'none', '#9fcaff', 3);
+  add('M16 46h22q3 0 5 4l3 4q1 2 4 2h12q3 0 5-4l2-4q1-2 4-2h21v17q0 8-8 8H24q-8 0-8-8Z', '#dcecff', '#8abfff');
+  a.append(svg('circle', {
+    cx: 84,
+    cy: 43,
+    r: 17,
+    fill: '#68aaff',
+    stroke: '#fff',
+    'stroke-width': 2
+  }));
+  add('M84 33v11l7 4', 'none', 'white', 3);
+  add('M13 25h-8m13-7-5-5m86 9 4-5M100 61h7', 'none', '#91c6ff', 2.5);
+  return a
+}
+
+function emptyList(type, filtered = false) {
+  const fav = type === 'favorites',
+    h = el('div', 'empty');
+  h.append(fav ? icon('star', 32, 'blue') : historyArt(), el('strong', '', filtered ? '一致する項目がありません' : fav ?
+    'お気に入りはまだありません' : '履歴はまだありません'), info(filtered ? '検索条件を変更してください。' : fav ? 'ポストを取得すると、ここに登録できます。' : cfg.history ?
+    '保存をリクエストしたファイルがここに表示されます。' : '設定で履歴の保存を有効にできます。'));
+  return h
+}
+
+function entry(r, k, simple = false) {
+  const h = k === 'history',
+    n = el('div', 'stack g2 entry'),
+    cont = el('div', 'grow stack g1');
+  const title = h ? r.filename : join(r.name, r.user && '@' + r.user) || 'ポスト';
+  const brief = el('strong', 'clip', title);
+  brief.title = title;
+  cont.append(brief);
+  if (!simple && r.text) cont.append(el('div', 'aux pre', r.text));
+  if (h) cont.append(el('small', '', join(r.user && '@' + r.user, r.ext?.toUpperCase(), r.resolution, r.size && bytes(r
+    .size), r.result)));
+  if (!simple && r.date) cont.append(el('small', '', '投稿 ' + dateText(r.date)));
+  cont.append(el('small', '', (h ? '' : '登録 ') + dateText(r.time)));
+  const image = r.thumb ? pic(r.thumb, '', 'thumb') : el('div', 'thumb middle', icon(r.kind === 'audio' ? 'audio' : r
+    .kind === 'photo' ? 'image' : 'film'));
+  const top = row(image, cont);
+  n.append(top);
+  if (simple) {
+    if (r.id) top.append(round('再取得', 'history', () => refetch(r)));
+    else top.append(round('ファイルを選び直す', 'folder', () => jump('convert')))
+  } else {
+    const a = wrap();
+    if (r.id) {
+      a.append(btn('再取得', 'history', () => refetch(r), 'act'), link('元のポスト', r.url), btn('URLコピー', 'link', () => copy(r
+        .url), 'act'));
+      if (h && !cfg.private) a.append(favButton(r))
+    } else a.append(info('端末内のファイルです。再変換にはファイルを選び直してください。'));
+    a.append(btn('削除', 'delete', () => erase(k, r.key), 'act bad'));
+    n.append(a)
+  }
+  return n
+}
+async function recent() {
+  const id = ++reads;
+  $('recent').hidden = cfg.private;
+  if (cfg.private) {
+    set($('recentList'));
+    return
+  }
+  const list = await records('history');
+  if (id !== reads || cfg.private) return;
+  set($('recentList'), ...(list.length ? list.slice(0, 3).map(r => entry(r, 'history', true)) : [emptyList(
+    'history')]))
+}
+async function listView(k) {
+  const s = listState[k] || {
+      q: '',
+      kind: 'all',
+      order: 'new',
+      max: 20
+    },
+    v = uid();
+  s.read = v;
+  listState[k] = s;
+  const all = await records(k);
+  if (v !== s.read || page !== k) return;
+  const n = $(k),
+    list = el('div', 'card'),
+    q = input('search', s.q);
+  q.placeholder = 'キーワード・ユーザー名';
+  const filter = select([
+    ['all', 'すべて'],
+    ['video', '動画'],
+    ['photo', '画像'],
+    ['gif', 'GIF'], ...(k === 'history' ? [
+      ['audio', '音声'],
+      ['card', '投稿画像']
+    ] : [])
+  ], s.kind, value => {
+    s.kind = value;
+    s.max = 20;
+    paint()
+  });
+  const sort = select([
+    ['new', '新しい順'],
+    ['old', '古い順']
+  ], s.order, value => {
+    s.order = value;
+    paint()
+  });
+  q.oninput = () => {
+    s.q = q.value;
+    s.max = 20;
+    paint()
+  };
+  const del = btn('全件削除', 'delete', () => erase(k), 'act bad');
+  del.disabled = !all.length;
+  set(n, el('div', 'between', el('h1', '', routes[k][0]), del), cfg.private && info('プライベートモード中です。以前の記録のみ表示しています。'),
+    el('div', 'card grid', field('検索', q), field('種類', filter), field('並び順', sort)), list);
+
+  function paint() {
+    const found = all.filter(r => (s.kind === 'all' || (k === 'history' ? r.kind === s.kind : r.types.includes(s
+      .kind))) && [r.name, '@' + r.user, r.filename, r.text, r.id].join(' ').toLowerCase().includes(s.q
+      .toLowerCase().trim()));
+    if (s.order === 'old') found.reverse();
+    set(list, ...(found.length ? found.slice(0, s.max).map(r => entry(r, k)) : [emptyList(k, all.length > 0)]));
+    if (found.length > s.max) list.append(btn('さらに表示', 'down', () => {
+      s.max += 20;
+      paint()
+    }, 'btn full'))
+  }
+  paint()
+}
+
+function refreshData() {
+  recent();
+  if (stores.includes(page)) listView(page)
+}
+
+// Settings and lifecycle
+function clearTemp() {
+  recordEpoch++;
+  cancelFetch();
+  cancelJob(true);
+  say('');
+  releaseOutput();
+  clearResult();
+  local?.dispose();
+  local = null;
+  set($('local'));
+  cache.clear();
+  coreFiles = null;
+  $('url').value = '';
+  $('file').value = '';
+  urlChange()
+}
+
+function renderSettings() {
+  if (page !== 'settings') return;
+  const S = $('settings');
+  const group = (t, ...items) => el('section', 'stack g3', el('h2', '', t), el('div', 'card group', ...items));
+
+  function option(k, t, opts) {
+    return field(t, select(opts, cfg[k], v => {
+      cfg[k] = v;
+      prefs();
+      if (k === 'theme') renderSettings()
+    }), 'setting')
+  }
+
+  function toggle(k, t) {
+    return check(t, cfg[k], async v => {
+      if (k === 'private' && (job || request || local || readyFile || post) && !await ask('一時データを消去しますか？',
+          'モードを切り替えると、処理中の作業、読み込んだ投稿、未保存の出力と選択中のファイルがクリアされます。', '切り替える')) {
+        renderSettings();
+        return
+      }
+      if (k === 'private') clearTemp();
+      if (k === 'history') recordEpoch++;
+      cfg[k] = v;
+      prefs();
+      if (k === 'private' || k === 'history') {
+        refreshData();
+        renderSettings()
+      }
+    }, 'setting')
+  }
+  const template = input('text', cfg.template);
+  template.maxLength = 400;
+  template.autocomplete = 'off';
+  const sample = el('div', 'notice'),
+    renderSample = () => {
+      sample.textContent = '例　' + filename({
+        p: {
+          user: 'example',
+          id: '1234567890',
+          date: Date.now()
+        },
+        f: {
+          w: 1920,
+          h: 1080
+        },
+        i: 0,
+        ext: 'mp4',
+        type: 'video'
+      })
+    };
+  template.oninput = () => {
+    cfg.template = template.value || defaults.template;
+    renderSample();
+    prefs();
+    remote?.editor?.update();
+    local?.update()
+  };
+  renderSample();
+  const variables = el('div', 'wrap');
+  for (const k of ['username', 'displayname', 'postid', 'date', 'time', 'resolution', 'width', 'height', 'index',
+      'type']) variables.append(btn('{' + k + '}', null, () => {
+    template.setRangeText('{' + k + '}', template.selectionStart, template.selectionEnd, 'end');
+    template.focus();
+    template.oninput()
+  }, 'act'));
+  const qual = range(1, 100, 1, clampQ(cfg.iq)),
+    quality = field('画像品質', qual, 'setting block');
+  qual.oninput = () => {
+    cfg.iq = +qual.value;
+    quality.firstChild.textContent = '画像品質 ' + qual.value + '%';
+    prefs()
+  };
+  quality.firstChild.textContent = '画像品質 ' + qual.value + '%';
+  const apiPanel = el('div', 'stack g2');
+  apiPanel.id = 'apiInfo';
+  const about = el('div', 'card stack g3', row(el('strong', '', 'Xダウンロード君'), span('1.0.0', 'chip')), info(
+      '無料・広告なし・登録不要。X社およびApple社とは関係のない非公式ツールです。'),
+    btn('使い方', 'help', () => $('helpBtn').click(), 'btn small'),
+    detail('対応環境と保存方法', info(
+      'Chrome、Edge、Firefox、Safariやモバイルブラウザの最近のバージョンを想定しています。HTTPSでの利用を推奨します。ローカル起動では通信・クリップボード・記録が制限される場合があります。端末によっては保存画面で共有メニューの「ファイルに保存」を選んでください。'
+      )),
+    detail('利用上の注意', info(
+      '権利と保存の許可がある公開ポストだけを対象にしてください。Xの保存禁止設定はAPIで常に確認できるとは限りません。非公開・削除済み・制限付き投稿、DRM、配信プレイリストは保存対象外です。データの提供状況や通信制限により取得、保存、変換ができないことがあります。'
+      )),
+    detail('プライバシー', info(
+      'ポストの取得時にIDをFxTwitter APIに送ります。画像と動画はXの配信元から読み込みます。解析・変換にはjsDelivrからFFmpeg.wasmを取得します。各通信先にはIPアドレスなどが伝わります。選んだローカルファイルを送信する処理はありません。設定はlocalStorage、履歴とお気に入りはIndexedDBに記録します。プライベートモードでは新規記録を停止し、既存の記録は削除しません。ブラウザの履歴、外部の通信記録や端末上のファイルには影響しません。'
+      )),
+    detail('使用ライブラリとライセンス', info(
+        'FFmpeg.wasm · @ffmpeg/core 0.12.10（シングルスレッド、GPL-2.0-or-later）。JavaScriptとWASMを同じ版から読み込みます。変換用WorkerはこのHTMLに含まれます。'
+        ),
+      wrap(link('配布パッケージ', 'https://www.npmjs.com/package/@ffmpeg/core/v/0.12.10'), link('ソースとビルド情報',
+        'https://github.com/ffmpegwasm/ffmpeg.wasm'), link('GPL v2',
+        'https://www.gnu.org/licenses/old-licenses/gpl-2.0.html'), link('FFmpeg', 'https://ffmpeg.org/legal.html'))));
+  set(S, el('h1', '', '設定'),
+    group('外観', option('theme', 'テーマ', [
+      ['system', 'システム設定に従う'],
+      ['light', 'ライト'],
+      ['dark', 'ダーク']
+    ]), toggle('solid', '透明度を下げる'), toggle('motion', 'アニメーションを減らす')),
+    info('以下の初期値は次に開くメディアから適用されます。'),
+    group('動画', option('quality', '配信画質', [
+      ['max', '最高画質'], ...[1080, 720, 480, 360].map(v => [String(v), v + 'p 以下を優先']), ['min', '最低画質']
+    ]), option('video', '保存形式', videoOpts), option('fps', 'フレームレート', fpsOpts), option('vq', '変換品質', vqOpts)),
+    group('音声', option('audio', '保存形式', audioOpts), option('bitrate', 'ビットレート', brOpts), option('sample', 'サンプリング周波数',
+      sampleOpts)),
+    group('画像', option('image', '保存形式', [orig, ...imageTypes]), quality, option('scale', '投稿画像の解像度', [
+      ['1', '1倍'],
+      ['2', '2倍'],
+      ['3', '3倍']
+    ])),
+    group('ファイル保存', field('ファイル名テンプレート', template, 'setting block'), detail('変数を挿入', variables), sample, btn(
+      '初期のファイル名に戻す', 'history', () => {
+        template.value = defaults.template;
+        template.oninput()
+      }, 'act'), toggle('confirm', '保存前に確認'), info('オフにすると準備後にブラウザへ保存を要求します。自動保存を制限するブラウザではボタンから保存してください。')),
+    group('プライバシー', toggle('private', 'プライベートモード'), info('新しい履歴とお気に入りの記録を止めます。外部APIへの通信やブラウザ自身の履歴は残る場合があります。'),
+      toggle('history', '履歴を保存'), el('div', 'setting', btn('履歴を削除', 'delete', () => erase('history'), 'act bad')), el(
+        'div', 'setting', btn('お気に入りを削除', 'delete', () => erase('favorites'), 'act bad')), el('div', 'setting', btn(
+        '一時データを削除', 'delete', async () => {
+          if (await ask('一時データを削除しますか？', '進行中の処理、表示中のポスト、選択中のファイル、未保存の出力を破棄します。', '削除', true)) {
+            clearTemp();
+            toast('一時データを削除しました。')
+          }
+        }, 'act bad')),
+      el('div', 'setting', btn('すべての設定を初期化', 'history', async () => {
+        if (await ask('設定を初期化しますか？', '一時データを破棄し、設定を初期状態に戻します。履歴とお気に入りは残ります。', '初期化', true)) {
+          clearTemp();
+          Object.assign(cfg, defaults);
+          prefs();
+          refreshData();
+          renderSettings();
+          toast('設定を初期化しました。')
+        }
+      }, 'act bad'))),
+    group('通信情報', el('div', 'setting', el('strong', '', 'FxTwitter API v2'), link('公式資料',
+      'https://docs.fxembed.com/api/introduction/')), apiPanel, el('div', 'setting', info(
+      'X公式APIではありません。状態は直近の取得結果です。個別の失敗だけでサービス全体の停止とは判断できません。自動の定期確認は行いません。'))),
+    el('section', 'stack g3', el('h2', '', 'このアプリについて'), about));
+  apiInfo()
+}
+apply();
+apiInfo();
+urlChange();
+syncSubmit();
+route();
+records('favorites').then(rows => {
+  rows.forEach(r => favSet.add(r.id));
+  updateFav()
+});
+window.addEventListener('hashchange', route);
+window.addEventListener('pagehide', e => {
+  if (!e.persisted || cfg.private) clearTemp()
+});
+window.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !document.querySelector('dialog[open]') && request) cancelFetch()
+});
+if (typeof ResizeObserver !== 'undefined') {
+  const ro = new ResizeObserver(() => {
+    if (getComputedStyle($('tabs')).display !== 'none') root.style.setProperty('--bottom', 'calc(' + $('tabs')
+      .offsetHeight + 'px + var(--s8))');
+    else root.style.removeProperty('--bottom')
+  });
+  ro.observe($('tabs'))
+}
+</script>
+</body>
+</html>
